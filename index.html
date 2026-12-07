@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Oceanográfico · TSM y Fauna Marina (El Niño 2026) | FINAL_GRUPO3</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-soft: #f8fafc;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #0b2545;
+      --navy-2: #134074;
+      --accent: #0284c7;
+      --macabi: #e11d48;
+      --psj: #0d9488;
+      --coles: #2563eb;
+      --amber: #d97706;
+      --slate: #64748b;
+      --glass: rgba(255, 255, 255, 0.82);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+      --shadow-hover: 0 16px 36px -12px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --grid-line: #e2e8f0;
+    }
+
+    [data-theme="dark"] {
+      --bg: #07111f;
+      --bg-elev: #0d1b2a;
+      --bg-soft: #13263b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e354d;
+      --navy: #38bdf8;
+      --navy-2: #0ea5e9;
+      --accent: #38bdf8;
+      --macabi: #fb7185;
+      --psj: #2dd4bf;
+      --coles: #60a5fa;
+      --amber: #fbbf24;
+      --slate: #94a3b8;
+      --glass: rgba(13, 27, 42, 0.84);
+      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 18px 40px -10px rgba(0, 0, 0, 0.65);
+      --grid-line: #1e354d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top scroll progress */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--psj), var(--accent), var(--macabi));
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* HERO */
+    header.hero {
+      position: relative;
+      background: radial-gradient(circle at 18% 20%, #1d4e89 0%, #0b2545 55%, #061428 100%);
+      color: #f8fafc;
+      padding: 2.2rem 0 4.4rem;
+      overflow: hidden;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.18), transparent 48%),
+                  radial-gradient(circle at 15% 80%, rgba(225, 29, 72, 0.14), transparent 42%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(8px);
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.44rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 860px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span.grad {
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.subtitle {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 760px;
+    }
+
+    .hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      display: block;
+    }
+
+    .hero-wave path {
+      fill: var(--bg);
+      transition: fill 0.25s ease;
+    }
+
+    /* STICKY NAV */
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.44rem 0.82rem;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .nav-links a.active {
+      background: var(--navy-2);
+      color: #ffffff;
+    }
+
+    /* MAIN */
+    main {
+      padding: 1.8rem 0 4rem;
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      overflow: hidden;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .kpi-card.c-macabi::after { background: linear-gradient(90deg, var(--macabi), #f97316); }
+    .kpi-card.c-amber::after { background: linear-gradient(90deg, var(--amber), #f59e0b); }
+    .kpi-card.c-coles::after { background: linear-gradient(90deg, var(--coles), #06b6d4); }
+    .kpi-card.c-psj::after { background: linear-gradient(90deg, var(--psj), #10b981); }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-icon {
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+
+    .kpi-val {
+      font-size: 1.95rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* SECTION CARDS */
+    section.card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      margin-bottom: 1.9rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 68px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s, border-color 0.25s;
+    }
+
+    section.card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .sec-header h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .sec-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* CONTROLS */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-soft);
+      padding: 0.44rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .btn.active {
+      background: var(--navy-2);
+      color: #fff;
+      border-color: var(--navy-2);
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.78rem;
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-chip input {
+      accent-color: var(--accent);
+      width: 15px; height: 15px;
+      cursor: pointer;
+    }
+
+    /* SLIDER BAR */
+    .slider-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .slider-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .slider-badge {
+      background: var(--navy-2);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* LAYOUT GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .map-grid { grid-template-columns: 1fr; }
+    }
+
+    /* PERU MAP BOX */
+    .map-box {
+      background: linear-gradient(160deg, #0b2545 0%, #103766 100%);
+      border-radius: 14px;
+      padding: 1rem;
+      position: relative;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.28);
+    }
+
+    .map-caption {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 0.4rem;
+    }
+
+    .station-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .st-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 1rem 1.15rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .st-card:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .st-card.selected {
+      background: var(--bg-elev);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .st-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .st-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .st-temp {
+      font-size: 1.25rem;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .st-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .st-bio {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.48;
+    }
+
+    /* CHARTS & SVG */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch {
+      width: 14px; height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* HOURLY INSPECTOR */
+    .hourly-panel {
+      margin-top: 1.35rem;
+      padding: 1.15rem 1.25rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .hourly-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hourly-head h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: var(--bg-soft);
+      color: var(--text);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-soft);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-soft); }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .tag {
+      display: inline-block;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-pos { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .tag-neg { background: rgba(225, 29, 72, 0.14); color: #e11d48; }
+    .tag-neu { background: rgba(2, 132, 199, 0.14); color: #0284c7; }
+    .tag-base { background: rgba(100, 116, 139, 0.18); color: var(--muted); }
+
+    [data-theme="dark"] .tag-pos { color: #34d399; }
+    [data-theme="dark"] .tag-neg { color: #fb7185; }
+    [data-theme="dark"] .tag-neu { color: #38bdf8; }
+
+    /* HEATMAP */
+    .hm-grid {
+      display: grid;
+      grid-template-columns: 118px repeat(3, 1fr);
+      gap: 6px;
+      max-width: 440px;
+      margin: 0.4rem auto;
+    }
+
+    .hm-h, .hm-r {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+    }
+
+    .hm-h { justify-content: center; text-align: center; padding-bottom: 0.25rem; }
+    .hm-r { justify-content: flex-end; padding-right: 0.45rem; }
+
+    .hm-cell {
+      height: 66px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 850;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s;
+      border: 2px solid transparent;
+    }
+
+    .hm-cell:hover { transform: scale(1.04); }
+    .hm-cell.active-pair {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
+
+    .hm-cell span.sub {
+      font-size: 0.67rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    /* NEWS EXPLORER */
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0 0.9rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.95rem;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .news-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .news-excerpt {
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      color: var(--muted);
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .news-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.79rem;
+    }
+
+    .news-link:hover { text-decoration: underline; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 17, 31, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    /* CONCLUSIONS */
+    .conc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1rem;
+    }
+
+    .conc-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--psj);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+    }
+
+    .conc-card.c-r { border-left-color: var(--macabi); }
+    .conc-card.c-a { border-left-color: var(--amber); }
+    .conc-card.c-b { border-left-color: var(--coles); }
+
+    .conc-card h3 {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .conc-card p {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    /* TOOLTIP */
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(11, 37, 69, 0.96);
+      color: #f8fafc;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      z-index: 3000;
+      opacity: 0;
+      transition: opacity 0.1s;
+      max-width: 295px;
+    }
+
+    footer {
+      background: #061428;
+      color: #94a3b8;
+      padding: 2rem 0;
+      font-size: 0.84rem;
+      border-top: 3px solid #134074;
+    }
+
+    footer strong { color: #f1f5f9; }
+
+    .foot-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media print {
+      nav.topbar, .hero-actions, .controls, .slider-panel, .search-bar, #scroll-progress { display: none !important; }
+      section.card { opacity: 1 !important; transform: none !important; break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="tooltip"></div>
+
+  <!-- MODAL PARA DETALLE DE NOTICIA -->
+  <div id="news-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:0.8rem;">
+        <div>
+          <span id="m-cat" class="tag tag-neu"></span>
+          <h3 id="m-title" style="margin-top:0.35rem; font-size:1.15rem;"></h3>
+          <div id="m-meta" style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;"></div>
+        </div>
+        <button class="btn" id="m-close">✕ Cerrar</button>
+      </div>
+      <p id="m-body" style="font-size:0.9rem; color:var(--text-soft); line-height:1.65; margin-bottom:1rem;"></p>
+      <a id="m-url" href="#" target="_blank" rel="noopener" class="btn active" style="text-decoration:none;">Abrir fuente oficial ↗</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="pill-group">
+          <span class="hero-badge"><span class="pulse-dot"></span> FINAL_GRUPO3 · LP2</span>
+          <span class="hero-badge">Junio 2026 · 2,160 registros horarios</span>
+          <span class="hero-badge">3 zonas costeras · 27 textos limpios</span>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-btn" id="btn-theme">🌙 Modo Oscuro</button>
+          <button class="hero-btn" id="btn-csv">⬇ Exportar Tabla Picos (CSV)</button>
+          <button class="hero-btn" onclick="window.print()">🖨 Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1>Temperatura Superficial del Mar y <span class="grad">Fauna Marina</span> ante El Niño 2026</h1>
+        <p class="subtitle">
+          Panel interactivo de integración de datos, análisis exploratorio (EDA), simulador dinámico de picos térmicos y evaluación biológica de especies marinas en el litoral peruano (Open-Meteo Marine API · IMARPE · SERFOR · PRODUCE · INEI).
+        </p>
+      </div>
+    </div>
+
+    <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,36 C240,74 480,0 720,34 C960,68 1200,12 1440,38 L1440,70 L0,70 Z"></path>
+    </svg>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="topbar">
+    <div class="container nav-inner">
+      <div class="nav-links" id="nav-links">
+        <a href="#kpis" class="active">Resumen</a>
+        <a href="#mapa">Mapa Litoral</a>
+        <a href="#temporal">Serie TSM y Ciclo 24h</a>
+        <a href="#picos">Simulador Picos</a>
+        <a href="#correlacion">Correlación e Integración</a>
+        <a href="#especies">Especies y Noticias</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- KPI CARDS -->
+    <div id="kpis" class="kpi-grid">
+      <div class="kpi-card c-macabi">
+        <div class="kpi-top"><span class="kpi-label">Gradiente Norte (Macabi)</span><span class="kpi-icon">🌡️</span></div>
+        <div class="kpi-val" data-count="22.25" data-suffix=" °C">22.25 °C</div>
+        <div class="kpi-sub">+3.22 °C más cálido que Punta San Juan (19.03 °C)</div>
+      </div>
+      <div class="kpi-card c-amber">
+        <div class="kpi-top"><span class="kpi-label">Pico Máximo Diario</span><span class="kpi-icon">🔥</span></div>
+        <div class="kpi-val" data-count="22.95" data-suffix=" °C">22.95 °C</div>
+        <div class="kpi-sub">Macabi (17/06/2026) · Máx. horario: 23.4 °C</div>
+      </div>
+      <div class="kpi-card c-coles">
+        <div class="kpi-top"><span class="kpi-label">Mayor Salto Antes → Pico</span><span class="kpi-icon">📈</span></div>
+        <div class="kpi-val" id="kpi-salto">+3.34%</div>
+        <div class="kpi-sub" id="kpi-salto-sub">Punta Coles con umbral P90 (19.14 → 19.78 °C)</div>
+      </div>
+      <div class="kpi-card c-psj">
+        <div class="kpi-top"><span class="kpi-label">Contraste en Recursos 2026</span><span class="kpi-icon">🐟</span></div>
+        <div class="kpi-val">-27.9% / +26.8%</div>
+        <div class="kpi-sub">Biomasa Anchoveta (Oct 2026) vs Cuota Bonito 2026</div>
+      </div>
+    </div>
+
+    <!-- SECCION 1: MAPA INTERACTIVO DEL LITORAL PERUANO -->
+    <section id="mapa" class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Exploración Geográfica</div>
+          <h2>1. Estaciones Oceanográficas y Hallazgos Biológicos en el Litoral Peruano</h2>
+          <p>Haz clic en cualquier punto del mapa o en una tarjeta para resaltar su perfil térmico de junio 2026 y sincronizar los gráficos inferiores.</p>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div class="map-box">
+          <svg id="svg-mapa" viewBox="0 0 340 410" style="width:100%; height:auto; display:block;">
+            <defs>
+              <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e3a5f"/>
+                <stop offset="100%" stop-color="#132945"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Lat/Lon grid -->
+            <line x1="0" y1="100" x2="340" y2="100" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4,4"/>
+            <line x1="0" y1="200" x2="340" y2="200" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4,4"/>
+            <line x1="0" y1="300" x2="340" y2="300" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4,4"/>
+            <text x="8" y="96" fill="#64748b" font-size="9.5">6° S</text>
+            <text x="8" y="196" fill="#64748b" font-size="9.5">12° S</text>
+            <text x="8" y="296" fill="#64748b" font-size="9.5">16° S</text>
+
+            <!-- Stylized Peruvian coastline & territory -->
+            <path d="M 92,38 L 165,30 L 235,52 L 308,118 L 325,215 L 318,325 L 284,368 L 265,352 L 245,332 L 210,304 L 190,280 L 175,244 L 160,208 L 140,168 L 118,125 L 95,88 L 80,62 Z"
+                  fill="url(#landGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.6"/>
+
+            <!-- Humboldt Current arrow -->
+            <path d="M 220,378 Q 145,295 82,155" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5,5" opacity="0.55"/>
+            <polygon points="80,148 76,161 88,158" fill="#2dd4bf" opacity="0.65"/>
+            <text x="48" y="278" fill="#5eead4" font-size="10" font-weight="700" transform="rotate(-64 48 278)" opacity="0.8">Corriente de Humboldt</text>
+
+            <!-- Ocean label -->
+            <text x="26" y="375" fill="#475569" font-size="11" font-weight="700" letter-spacing="1.5">OCÉANO PACÍFICO</text>
+            <text x="208" y="180" fill="#475569" font-size="13" font-weight="800" letter-spacing="3">PERÚ</text>
+
+            <!-- Stations rendered by JS -->
+            <g id="map-stations"></g>
+          </svg>
+          <div class="map-caption">Ubicación esquemática de puntos de monitoreo Open-Meteo (TSM)</div>
+        </div>
+
+        <div class="station-cards" id="station-cards"></div>
+      </div>
+    </section>
+
+    <!-- SECCION 2: SERIE DIARIA + CICLO HORARIO 24H -->
+    <section id="temporal" class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Análisis Temporal · Diario y Horario</div>
+          <h2>2. Evolución Diaria de la TSM (Junio 2026) e Inspector Horario de 24 Horas</h2>
+          <p>Haz clic en cualquier punto de la serie diaria para inspeccionar su perfil hora por hora (2,160 registros reales de <code>tsm_horario_limpio.csv</code>).</p>
+        </div>
+        <div class="controls" id="loc-controls">
+          <button class="btn active" data-loc="ALL">Todas</button>
+          <button class="btn" data-loc="Macabi">Macabi</button>
+          <button class="btn" data-loc="Punta San Juan">Punta San Juan</button>
+          <button class="btn" data-loc="Punta Coles">Punta Coles</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:0.8rem;">
+        <div class="legend-row" style="margin:0;">
+          <span class="legend-item"><span class="dot" style="background:var(--macabi)"></span> Macabi</span>
+          <span class="legend-item"><span class="dot" style="background:var(--psj)"></span> Punta San Juan</span>
+          <span class="legend-item"><span class="dot" style="background:var(--coles)"></span> Punta Coles</span>
+          <span class="legend-item" style="color:var(--muted); font-weight:500;">● Borde oscuro = día pico</span>
+        </div>
+        <div class="controls">
+          <label class="toggle-chip"><input type="checkbox" id="chk-p90" checked/> Umbrales percentil</label>
+          <label class="toggle-chip"><input type="checkbox" id="chk-band" checked/> Rango mín–máx diario</label>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <svg id="svg-serie" class="chart" viewBox="0 0 1000 385"></svg>
+      </div>
+
+      <!-- INSPECTOR HORARIO 24H -->
+      <div class="hourly-panel">
+        <div class="hourly-head">
+          <div>
+            <h3>⏱ Perfil Térmico Horario (00:00 – 23:00) — <span id="hourly-date-label" style="color:var(--accent)">2026-06-17</span></h3>
+            <div id="hourly-summary" style="font-size:0.82rem; color:var(--muted);">Día de pico máximo en Macabi y Punta Coles. Mueve el deslizador o haz clic en el gráfico superior.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.6rem; min-width:230px;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">1 Jun</span>
+            <input type="range" id="day-slider" min="1" max="30" value="17" />
+            <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">30 Jun</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <svg id="svg-hourly" class="chart" viewBox="0 0 960 225"></svg>
+        </div>
+      </div>
+
+      <!-- TABLA DESCRIPTIVA -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Localidad</th>
+              <th class="num">Latitud</th>
+              <th class="num">Longitud</th>
+              <th class="num">Media (°C)</th>
+              <th class="num">Mediana (°C)</th>
+              <th class="num">DE (°C)</th>
+              <th class="num">Mín. (°C)</th>
+              <th class="num">Máx. (°C)</th>
+              <th class="num">Amplitud diaria</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-stats"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCION 3: SIMULADOR DINAMICO DE PICOS ANTES / DURANTE / DESPUES -->
+    <section id="picos" class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Sensibilidad Estadística</div>
+          <h2>3. Simulador de Picos de TSM: Antes, Durante y Después</h2>
+          <p>Ajusta el percentil de corte (por defecto <strong>P90</strong>) para observar cómo cambian los días clasificados como pico y las variaciones porcentuales en tiempo real.</p>
+        </div>
+        <div class="controls" id="stage-mode-controls">
+          <button class="btn active" data-mode="temp">Vista: °C Promedio</button>
+          <button class="btn" data-mode="var">Vista: Variación (%)</button>
+        </div>
+      </div>
+
+      <div class="slider-panel">
+        <div class="slider-group">
+          <label for="pct-slider">Umbral de detección de picos:</label>
+          <input type="range" id="pct-slider" min="75" max="95" step="5" value="90" />
+          <span class="slider-badge" id="pct-badge">P90</span>
+        </div>
+        <div id="pct-thresholds-info" style="font-size:0.83rem; color:var(--text-soft); font-weight:600;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-box">
+          <div class="legend-row" id="stage-legend"></div>
+          <svg id="svg-etapas" class="chart" viewBox="0 0 540 325"></svg>
+        </div>
+        <div>
+          <div class="table-wrap" style="margin-top:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Localidad</th>
+                  <th class="num">Antes</th>
+                  <th class="num">Durante</th>
+                  <th class="num">Después</th>
+                  <th class="num">Antes → Pico</th>
+                  <th class="num">Pico → Después</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-etapas"></tbody>
+            </table>
+          </div>
+          <p id="picos-nota" style="font-size:0.82rem; color:var(--muted); margin-top:0.8rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 4: CORRELACION + SCATTER INTERACTIVO + INTEGRACION -->
+    <section id="correlacion" class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Relación Espacial e Integración (pd.merge)</div>
+          <h2>4. Correlación de TSM entre Zonas y Cruce con Fauna Marina</h2>
+          <p>Haz clic en cualquier celda de la matriz de correlación para inspeccionar el diagrama de dispersión diario con recta de regresión.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:0.98rem; text-align:center; margin-bottom:0.55rem;">Matriz de Correlación de Pearson (haz clic en un par)</h3>
+          <div id="hm-container" class="hm-grid"></div>
+        </div>
+        <div>
+          <h3 id="scatter-title" style="font-size:0.98rem; margin-bottom:0.45rem;">Dispersión diaria: Macabi vs Punta San Juan (r = 0.615)</h3>
+          <div class="chart-box">
+            <svg id="svg-scatter" class="chart" viewBox="0 0 500 285"></svg>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem; margin-top:1.5rem; margin-bottom:0.4rem;">Tabla Integrada TSM × Registros Institucionales (Cruce por Localidad)</h3>
+      <div class="table-wrap" style="margin-top:0.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Localidad</th>
+              <th class="num">TSM Media</th>
+              <th>Especie / Grupo</th>
+              <th>Periodo Reporte</th>
+              <th>Fuente</th>
+              <th>Hallazgo documentado</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-integrada"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCION 5: IMPACTO EN ESPECIES + EXPLORADOR DE NOTICIAS -->
+    <section id="especies" class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Indicadores Biológicos y Fuentes Documentales</div>
+          <h2>5. Variación Porcentual por Especie (2026) y Buscador de Noticias</h2>
+          <p>Etiquetas precisas con periodo evaluado y distinción visual de la línea base Pre-FEN (censo dic 2025).</p>
+        </div>
+        <div class="controls" id="cat-controls">
+          <button class="btn active" data-cat="ALL">Todas</button>
+          <button class="btn" data-cat="Recursos Pesqueros">Recursos Pesqueros</button>
+          <button class="btn" data-cat="Fauna Marina">Fauna Marina</button>
+          <label class="toggle-chip"><input type="checkbox" id="chk-prefen" checked/> Mostrar Pre-FEN (2025)</label>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span class="legend-item"><span class="swatch" style="background:var(--macabi)"></span> Impacto negativo (2026)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--psj)"></span> Mayor disponibilidad (2026)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--slate)"></span> Línea base previa (Pre-FEN Dic 2025)</span>
+      </div>
+
+      <div class="chart-box">
+        <svg id="svg-especies" class="chart" viewBox="0 0 980 295"></svg>
+      </div>
+
+      <!-- BUSCADOR DE NOTICIAS -->
+      <div style="margin-top:1.6rem; padding-top:1.25rem; border-top:1px solid var(--border);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+          <h3 style="font-size:1.02rem;">🔎 Explorador de Registros Limpios (<code>textos_limpios.csv</code>)</h3>
+          <span id="news-count" class="tag tag-neu">27 registros</span>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="news-search" class="search-input" placeholder="Buscar por especie, palabra clave o institución (ej. anchoveta, Macabí, IMARPE, juveniles)..." />
+          <label class="toggle-chip"><input type="checkbox" id="flt-nino"/> Solo menciones a El Niño</label>
+          <label class="toggle-chip"><input type="checkbox" id="flt-temp"/> Solo menciones a temperatura</label>
+        </div>
+
+        <div id="news-grid" class="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECCION 6: CONCLUSIONES -->
+    <section id="conclusiones" class="card">
+      <div class="sec-header">
+        <div>
+          <div class="sec-kicker">Síntesis Ejecutiva</div>
+          <h2>6. Conclusiones Principales</h2>
+          <p>Resumen de evidencia integrada listo para exposición y cierre del proyecto grupal.</p>
+        </div>
+      </div>
+      <div class="conc-grid">
+        <div class="conc-card c-r">
+          <h3>Gradiente térmico Norte–Sur</h3>
+          <p>Macabi mantuvo una TSM promedio de 22.25 °C (+3.22 °C sobre Punta San Juan), coherente con la ausencia preliminar de aves guaneras en Macabí y su desplazamiento hacia zonas más australes reportado por IMARPE.</p>
+        </div>
+        <div class="conc-card c-a">
+          <h3>Dinámica de picos térmicos (P90)</h3>
+          <p>Los episodios pico elevaron la TSM entre +1.54% y +3.34% respecto a la etapa previa, seguidos de un enfriamiento posterior entre -2.29% y -3.64% (más marcado en Punta San Juan hacia fin de mes).</p>
+        </div>
+        <div class="conc-card c-b">
+          <h3>Afectación a especies de agua fría</h3>
+          <p>La biomasa acústica de anchoveta en octubre 2026 (5.12 M t, 79% juveniles) cayó -27.9% frente al verano 2026 y -22.8% frente al promedio 1996–2025, agravando la mortalidad del lobo chusco (-14.97% del censo 2026).</p>
+        </div>
+        <div class="conc-card">
+          <h3>Oportunidad relativa en aguas cálidas</h3>
+          <p>El ingreso de aguas cálidas incrementó la disponibilidad costera del bonito, motivando la ampliación de su límite de captura 2026 en +26.82% (de 93,200 a 118,200 t) bajo monitoreo adaptativo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-flex">
+      <div>
+        <strong>FINAL_GRUPO3 · Lenguaje de Programación II</strong><br/>
+        Integrantes: Diestra Buelot, Valeria Guadalup · Bustillos Semeler, Gustavo Enriqu · Ovalle Muñoz, Stayci Marisol · Diaz Pasache, Sebastian Mauricio
+      </div>
+      <div>
+        Fuentes: Open-Meteo Marine API · IMARPE · SERFOR · PRODUCE · INEI · Medios especializados
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {"locs": ["Macabi", "Punta San Juan", "Punta Coles"], "series": {"Macabi": [{"fecha": "2026-06-01", "dia": 1, "prom": 22.13, "min": 21.9, "max": 22.5, "amp": 0.6}, {"fecha": "2026-06-02", "dia": 2, "prom": 21.87, "min": 21.7, "max": 22.1, "amp": 0.4}, {"fecha": "2026-06-03", "dia": 3, "prom": 22.23, "min": 21.8, "max": 22.8, "amp": 1.0}, {"fecha": "2026-06-04", "dia": 4, "prom": 22.33, "min": 21.9, "max": 22.8, "amp": 0.9}, {"fecha": "2026-06-05", "dia": 5, "prom": 22.36, "min": 22.2, "max": 22.5, "amp": 0.3}, {"fecha": "2026-06-06", "dia": 6, "prom": 22.33, "min": 22.2, "max": 22.5, "amp": 0.3}, {"fecha": "2026-06-07", "dia": 7, "prom": 22.32, "min": 22.1, "max": 22.5, "amp": 0.4}, {"fecha": "2026-06-08", "dia": 8, "prom": 22.46, "min": 22.3, "max": 22.6, "amp": 0.3}, {"fecha": "2026-06-09", "dia": 9, "prom": 22.51, "min": 22.4, "max": 22.7, "amp": 0.3}, {"fecha": "2026-06-10", "dia": 10, "prom": 22.22, "min": 22.0, "max": 22.4, "amp": 0.4}, {"fecha": "2026-06-11", "dia": 11, "prom": 21.96, "min": 21.8, "max": 22.1, "amp": 0.3}, {"fecha": "2026-06-12", "dia": 12, "prom": 22.1, "min": 21.7, "max": 22.4, "amp": 0.7}, {"fecha": "2026-06-13", "dia": 13, "prom": 22.14, "min": 21.9, "max": 22.3, "amp": 0.4}, {"fecha": "2026-06-14", "dia": 14, "prom": 22.25, "min": 22.0, "max": 22.5, "amp": 0.5}, {"fecha": "2026-06-15", "dia": 15, "prom": 22.22, "min": 22.1, "max": 22.3, "amp": 0.2}, {"fecha": "2026-06-16", "dia": 16, "prom": 22.59, "min": 22.1, "max": 23.0, "amp": 0.9}, {"fecha": "2026-06-17", "dia": 17, "prom": 22.95, "min": 22.5, "max": 23.4, "amp": 0.9}, {"fecha": "2026-06-18", "dia": 18, "prom": 22.89, "min": 22.8, "max": 23.0, "amp": 0.2}, {"fecha": "2026-06-19", "dia": 19, "prom": 22.68, "min": 22.5, "max": 22.8, "amp": 0.3}, {"fecha": "2026-06-20", "dia": 20, "prom": 22.4, "min": 22.3, "max": 22.5, "amp": 0.2}, {"fecha": "2026-06-21", "dia": 21, "prom": 22.3, "min": 22.2, "max": 22.4, "amp": 0.2}, {"fecha": "2026-06-22", "dia": 22, "prom": 22.31, "min": 22.1, "max": 22.5, "amp": 0.4}, {"fecha": "2026-06-23", "dia": 23, "prom": 22.28, "min": 22.0, "max": 22.4, "amp": 0.4}, {"fecha": "2026-06-24", "dia": 24, "prom": 21.95, "min": 21.8, "max": 22.1, "amp": 0.3}, {"fecha": "2026-06-25", "dia": 25, "prom": 21.91, "min": 21.8, "max": 22.0, "amp": 0.2}, {"fecha": "2026-06-26", "dia": 26, "prom": 21.96, "min": 21.8, "max": 22.2, "amp": 0.4}, {"fecha": "2026-06-27", "dia": 27, "prom": 21.91, "min": 21.8, "max": 22.0, "amp": 0.2}, {"fecha": "2026-06-28", "dia": 28, "prom": 21.82, "min": 21.7, "max": 21.9, "amp": 0.2}, {"fecha": "2026-06-29", "dia": 29, "prom": 21.93, "min": 21.7, "max": 22.2, "amp": 0.5}, {"fecha": "2026-06-30", "dia": 30, "prom": 22.15, "min": 21.8, "max": 23.3, "amp": 1.5}], "Punta San Juan": [{"fecha": "2026-06-01", "dia": 1, "prom": 19.3, "min": 19.2, "max": 19.4, "amp": 0.2}, {"fecha": "2026-06-02", "dia": 2, "prom": 19.26, "min": 19.2, "max": 19.6, "amp": 0.4}, {"fecha": "2026-06-03", "dia": 3, "prom": 19.78, "min": 19.7, "max": 19.9, "amp": 0.2}, {"fecha": "2026-06-04", "dia": 4, "prom": 19.73, "min": 19.6, "max": 19.9, "amp": 0.3}, {"fecha": "2026-06-05", "dia": 5, "prom": 19.26, "min": 19.1, "max": 19.5, "amp": 0.4}, {"fecha": "2026-06-06", "dia": 6, "prom": 19.24, "min": 19.1, "max": 19.4, "amp": 0.3}, {"fecha": "2026-06-07", "dia": 7, "prom": 19.62, "min": 19.4, "max": 19.8, "amp": 0.4}, {"fecha": "2026-06-08", "dia": 8, "prom": 19.83, "min": 19.7, "max": 19.9, "amp": 0.2}, {"fecha": "2026-06-09", "dia": 9, "prom": 19.54, "min": 19.3, "max": 19.9, "amp": 0.6}, {"fecha": "2026-06-10", "dia": 10, "prom": 19.68, "min": 19.3, "max": 20.1, "amp": 0.8}, {"fecha": "2026-06-11", "dia": 11, "prom": 19.18, "min": 19.1, "max": 19.2, "amp": 0.1}, {"fecha": "2026-06-12", "dia": 12, "prom": 19.03, "min": 18.9, "max": 19.2, "amp": 0.3}, {"fecha": "2026-06-13", "dia": 13, "prom": 19.18, "min": 19.1, "max": 19.3, "amp": 0.2}, {"fecha": "2026-06-14", "dia": 14, "prom": 18.97, "min": 18.9, "max": 19.1, "amp": 0.2}, {"fecha": "2026-06-15", "dia": 15, "prom": 19.14, "min": 19.0, "max": 19.3, "amp": 0.3}, {"fecha": "2026-06-16", "dia": 16, "prom": 19.42, "min": 19.3, "max": 19.6, "amp": 0.3}, {"fecha": "2026-06-17", "dia": 17, "prom": 19.69, "min": 19.6, "max": 19.8, "amp": 0.2}, {"fecha": "2026-06-18", "dia": 18, "prom": 19.45, "min": 19.4, "max": 19.6, "amp": 0.2}, {"fecha": "2026-06-19", "dia": 19, "prom": 19.27, "min": 19.2, "max": 19.3, "amp": 0.1}, {"fecha": "2026-06-20", "dia": 20, "prom": 19.1, "min": 19.0, "max": 19.2, "amp": 0.2}, {"fecha": "2026-06-21", "dia": 21, "prom": 18.97, "min": 18.9, "max": 19.0, "amp": 0.1}, {"fecha": "2026-06-22", "dia": 22, "prom": 18.8, "min": 18.6, "max": 18.9, "amp": 0.3}, {"fecha": "2026-06-23", "dia": 23, "prom": 18.42, "min": 18.3, "max": 18.6, "amp": 0.3}, {"fecha": "2026-06-24", "dia": 24, "prom": 18.25, "min": 18.2, "max": 18.3, "amp": 0.1}, {"fecha": "2026-06-25", "dia": 25, "prom": 18.3, "min": 18.2, "max": 18.4, "amp": 0.2}, {"fecha": "2026-06-26", "dia": 26, "prom": 18.37, "min": 18.3, "max": 18.4, "amp": 0.1}, {"fecha": "2026-06-27", "dia": 27, "prom": 18.35, "min": 18.3, "max": 18.4, "amp": 0.1}, {"fecha": "2026-06-28", "dia": 28, "prom": 18.09, "min": 17.9, "max": 18.3, "amp": 0.4}, {"fecha": "2026-06-29", "dia": 29, "prom": 17.91, "min": 17.8, "max": 18.0, "amp": 0.2}, {"fecha": "2026-06-30", "dia": 30, "prom": 17.89, "min": 17.8, "max": 18.0, "amp": 0.2}], "Punta Coles": [{"fecha": "2026-06-01", "dia": 1, "prom": 18.95, "min": 18.8, "max": 19.2, "amp": 0.4}, {"fecha": "2026-06-02", "dia": 2, "prom": 18.72, "min": 18.6, "max": 19.0, "amp": 0.4}, {"fecha": "2026-06-03", "dia": 3, "prom": 19.26, "min": 19.1, "max": 19.4, "amp": 0.3}, {"fecha": "2026-06-04", "dia": 4, "prom": 19.59, "min": 19.2, "max": 20.0, "amp": 0.8}, {"fecha": "2026-06-05", "dia": 5, "prom": 19.62, "min": 19.4, "max": 19.9, "amp": 0.5}, {"fecha": "2026-06-06", "dia": 6, "prom": 19.55, "min": 19.3, "max": 19.9, "amp": 0.6}, {"fecha": "2026-06-07", "dia": 7, "prom": 19.35, "min": 19.2, "max": 19.5, "amp": 0.3}, {"fecha": "2026-06-08", "dia": 8, "prom": 19.52, "min": 19.3, "max": 19.8, "amp": 0.5}, {"fecha": "2026-06-09", "dia": 9, "prom": 19.52, "min": 19.3, "max": 19.7, "amp": 0.4}, {"fecha": "2026-06-10", "dia": 10, "prom": 19.15, "min": 19.0, "max": 19.3, "amp": 0.3}, {"fecha": "2026-06-11", "dia": 11, "prom": 18.94, "min": 18.8, "max": 19.0, "amp": 0.2}, {"fecha": "2026-06-12", "dia": 12, "prom": 18.86, "min": 18.6, "max": 19.1, "amp": 0.5}, {"fecha": "2026-06-13", "dia": 13, "prom": 18.92, "min": 18.7, "max": 19.2, "amp": 0.5}, {"fecha": "2026-06-14", "dia": 14, "prom": 18.76, "min": 18.6, "max": 18.9, "amp": 0.3}, {"fecha": "2026-06-15", "dia": 15, "prom": 18.71, "min": 18.6, "max": 18.8, "amp": 0.2}, {"fecha": "2026-06-16", "dia": 16, "prom": 18.8, "min": 18.6, "max": 19.5, "amp": 0.9}, {"fecha": "2026-06-17", "dia": 17, "prom": 19.95, "min": 19.7, "max": 20.1, "amp": 0.4}, {"fecha": "2026-06-18", "dia": 18, "prom": 19.79, "min": 19.7, "max": 19.9, "amp": 0.2}, {"fecha": "2026-06-19", "dia": 19, "prom": 19.67, "min": 19.6, "max": 19.8, "amp": 0.2}, {"fecha": "2026-06-20", "dia": 20, "prom": 19.73, "min": 19.6, "max": 19.9, "amp": 0.3}, {"fecha": "2026-06-21", "dia": 21, "prom": 19.75, "min": 19.6, "max": 20.0, "amp": 0.4}, {"fecha": "2026-06-22", "dia": 22, "prom": 19.58, "min": 19.5, "max": 19.6, "amp": 0.1}, {"fecha": "2026-06-23", "dia": 23, "prom": 19.46, "min": 19.3, "max": 19.6, "amp": 0.3}, {"fecha": "2026-06-24", "dia": 24, "prom": 19.14, "min": 19.0, "max": 19.2, "amp": 0.2}, {"fecha": "2026-06-25", "dia": 25, "prom": 19.25, "min": 19.1, "max": 19.4, "amp": 0.3}, {"fecha": "2026-06-26", "dia": 26, "prom": 19.32, "min": 19.2, "max": 19.5, "amp": 0.3}, {"fecha": "2026-06-27", "dia": 27, "prom": 19.3, "min": 19.2, "max": 19.5, "amp": 0.3}, {"fecha": "2026-06-28", "dia": 28, "prom": 19.2, "min": 19.1, "max": 19.3, "amp": 0.2}, {"fecha": "2026-06-29", "dia": 29, "prom": 19.39, "min": 19.1, "max": 19.7, "amp": 0.6}, {"fecha": "2026-06-30", "dia": 30, "prom": 19.28, "min": 19.1, "max": 19.4, "amp": 0.3}]}, "horarias": {"2026-06-01": {"Macabi": [22.2, 22.1, 22.1, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.1, 22.2, 22.4, 22.4, 22.5, 22.5, 22.4, 22.3, 22.2, 22.1, 22.0, 22.0, 21.9, 21.9, 21.9], "Punta San Juan": [19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.3, 19.3, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3], "Punta Coles": [19.2, 19.1, 19.1, 19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.9, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.8, 18.8, 18.8, 18.8, 18.8]}, "2026-06-02": {"Macabi": [21.9, 21.8, 21.8, 21.7, 21.7, 21.7, 21.7, 21.7, 21.7, 21.8, 21.9, 22.0, 22.1, 22.1, 22.1, 22.1, 22.0, 21.9, 21.9, 21.8, 21.8, 21.9, 21.9, 21.9], "Punta San Juan": [19.3, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.4, 19.5, 19.6], "Punta Coles": [18.7, 18.7, 18.7, 18.7, 18.7, 18.6, 18.6, 18.6, 18.6, 18.7, 18.7, 18.7, 18.8, 18.8, 18.8, 18.7, 18.7, 18.7, 18.7, 18.7, 18.7, 18.8, 18.9, 19.0]}, "2026-06-03": {"Macabi": [22.0, 22.0, 22.0, 21.9, 21.9, 21.8, 21.8, 21.8, 21.9, 22.1, 22.3, 22.5, 22.7, 22.8, 22.8, 22.7, 22.6, 22.5, 22.4, 22.3, 22.3, 22.2, 22.2, 22.1], "Punta San Juan": [19.7, 19.7, 19.7, 19.7, 19.7, 19.7, 19.7, 19.7, 19.7, 19.7, 19.8, 19.8, 19.9, 19.9, 19.9, 19.9, 19.9, 19.9, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8], "Punta Coles": [19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.2, 19.3, 19.3, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3]}, "2026-06-04": {"Macabi": [22.1, 22.1, 22.0, 22.0, 21.9, 21.9, 21.9, 21.9, 22.0, 22.2, 22.4, 22.5, 22.7, 22.8, 22.8, 22.8, 22.7, 22.6, 22.6, 22.5, 22.5, 22.4, 22.4, 22.3], "Punta San Juan": [19.7, 19.7, 19.7, 19.7, 19.7, 19.6, 19.6, 19.6, 19.7, 19.7, 19.8, 19.8, 19.9, 19.9, 19.9, 19.9, 19.9, 19.8, 19.8, 19.7, 19.7, 19.6, 19.6, 19.6], "Punta Coles": [19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.4, 19.6, 19.7, 19.8, 19.9, 20.0, 20.0, 19.9, 19.9, 19.9, 19.8, 19.8, 19.8, 19.7, 19.7]}, "2026-06-05": {"Macabi": [22.3, 22.3, 22.2, 22.2, 22.2, 22.2, 22.2, 22.2, 22.2, 22.3, 22.3, 22.4, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.4, 22.4, 22.4], "Punta San Juan": [19.5, 19.5, 19.4, 19.4, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.3, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.1, 19.1], "Punta Coles": [19.7, 19.6, 19.6, 19.5, 19.5, 19.4, 19.4, 19.4, 19.5, 19.6, 19.7, 19.8, 19.8, 19.9, 19.9, 19.8, 19.8, 19.7, 19.7, 19.6, 19.6, 19.5, 19.5, 19.4]}, "2026-06-06": {"Macabi": [22.3, 22.3, 22.3, 22.3, 22.2, 22.2, 22.2, 22.2, 22.3, 22.3, 22.4, 22.4, 22.5, 22.5, 22.5, 22.5, 22.4, 22.4, 22.4, 22.3, 22.3, 22.3, 22.2, 22.2], "Punta San Juan": [19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.2, 19.2, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4], "Punta Coles": [19.4, 19.4, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.9, 19.8, 19.8, 19.7, 19.7, 19.6, 19.6, 19.6, 19.5, 19.5]}, "2026-06-07": {"Macabi": [22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.1, 22.1, 22.2, 22.2, 22.3, 22.4, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4], "Punta San Juan": [19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.5, 19.5, 19.5, 19.5, 19.6, 19.6, 19.7, 19.7, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8], "Punta Coles": [19.5, 19.4, 19.4, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.3, 19.3, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3]}, "2026-06-08": {"Macabi": [22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.4, 22.5, 22.5, 22.6, 22.6, 22.6, 22.6, 22.6, 22.6, 22.6, 22.6, 22.6, 22.5, 22.5, 22.5], "Punta San Juan": [19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.9, 19.9, 19.9, 19.9, 19.9, 19.9, 19.9, 19.9, 19.8, 19.8, 19.8, 19.8, 19.8, 19.7], "Punta Coles": [19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.4, 19.5, 19.6, 19.7, 19.7, 19.8, 19.8, 19.8, 19.7, 19.7, 19.6, 19.6, 19.6, 19.5, 19.5, 19.5]}, "2026-06-09": {"Macabi": [22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.5, 22.5, 22.6, 22.6, 22.7, 22.7, 22.7, 22.7, 22.6, 22.6, 22.6, 22.5, 22.5, 22.5, 22.4], "Punta San Juan": [19.7, 19.7, 19.6, 19.6, 19.6, 19.6, 19.5, 19.5, 19.5, 19.5, 19.6, 19.6, 19.6, 19.6, 19.5, 19.5, 19.4, 19.3, 19.3, 19.3, 19.4, 19.5, 19.7, 19.9], "Punta Coles": [19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.5, 19.5, 19.6, 19.6, 19.7, 19.7, 19.7, 19.7, 19.6, 19.6, 19.6, 19.5, 19.5, 19.4, 19.3]}, "2026-06-10": {"Macabi": [22.4, 22.3, 22.3, 22.3, 22.2, 22.2, 22.2, 22.2, 22.2, 22.2, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.0, 22.0], "Punta San Juan": [20.0, 20.1, 20.1, 20.0, 20.0, 19.9, 19.8, 19.8, 19.7, 19.7, 19.7, 19.7, 19.7, 19.6, 19.6, 19.6, 19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.3, 19.3], "Punta Coles": [19.2, 19.2, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.2, 19.3, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.1, 19.1, 19.1, 19.0, 19.0]}, "2026-06-11": {"Macabi": [22.0, 21.9, 21.9, 21.9, 21.8, 21.8, 21.8, 21.8, 21.8, 21.9, 21.9, 22.0, 22.0, 22.1, 22.1, 22.1, 22.1, 22.1, 22.1, 22.1, 22.0, 22.0, 22.0, 21.9], "Punta San Juan": [19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1], "Punta Coles": [19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.8, 18.8]}, "2026-06-12": {"Macabi": [21.9, 21.8, 21.8, 21.8, 21.7, 21.7, 21.7, 21.8, 21.8, 22.0, 22.1, 22.2, 22.3, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.3, 22.3, 22.3, 22.2, 22.2], "Punta San Juan": [19.0, 19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.9, 18.9, 19.0, 19.0, 19.1, 19.1, 19.2, 19.2, 19.2, 19.1, 19.1, 19.0, 19.0, 19.0, 19.0, 19.0, 19.1], "Punta Coles": [18.8, 18.7, 18.7, 18.7, 18.6, 18.6, 18.6, 18.6, 18.7, 18.7, 18.8, 18.9, 19.0, 19.0, 19.1, 19.1, 19.1, 19.1, 19.0, 19.0, 19.0, 19.0, 18.9, 18.9]}, "2026-06-13": {"Macabi": [22.1, 22.1, 22.0, 22.0, 22.0, 21.9, 21.9, 21.9, 22.0, 22.0, 22.1, 22.2, 22.2, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.2, 22.2, 22.1], "Punta San Juan": [19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.2, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.1, 19.1, 19.1], "Punta Coles": [18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.9, 19.0, 19.1, 19.1, 19.2, 19.2, 19.2, 19.1, 19.1, 19.0, 18.9, 18.8, 18.8, 18.8, 18.7, 18.7]}, "2026-06-14": {"Macabi": [22.1, 22.1, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.1, 22.3, 22.4, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.4, 22.4, 22.4, 22.3, 22.3, 22.3], "Punta San Juan": [19.1, 19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0], "Punta Coles": [18.7, 18.7, 18.7, 18.6, 18.6, 18.6, 18.6, 18.6, 18.7, 18.7, 18.8, 18.8, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8]}, "2026-06-15": {"Macabi": [22.3, 22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.1, 22.1, 22.1, 22.2, 22.2, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.2], "Punta San Juan": [19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.1, 19.1, 19.1, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3], "Punta Coles": [18.7, 18.7, 18.7, 18.7, 18.7, 18.6, 18.6, 18.6, 18.6, 18.7, 18.7, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.7, 18.7, 18.7, 18.7, 18.7, 18.7]}, "2026-06-16": {"Macabi": [22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.1, 22.1, 22.2, 22.4, 22.6, 22.7, 22.9, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 22.9, 22.9, 22.9, 22.8, 22.8], "Punta San Juan": [19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.4, 19.4, 19.4, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5, 19.6, 19.6], "Punta Coles": [18.6, 18.6, 18.6, 18.6, 18.6, 18.6, 18.6, 18.6, 18.7, 18.7, 18.8, 18.8, 18.9, 18.9, 18.9, 18.8, 18.8, 18.7, 18.7, 18.8, 18.9, 19.1, 19.3, 19.5]}, "2026-06-17": {"Macabi": [22.7, 22.7, 22.6, 22.6, 22.6, 22.5, 22.5, 22.6, 22.7, 22.8, 23.0, 23.2, 23.3, 23.4, 23.4, 23.4, 23.3, 23.3, 23.2, 23.1, 23.1, 23.0, 23.0, 22.9], "Punta San Juan": [19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.7, 19.7, 19.7, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.8, 19.7, 19.7, 19.7, 19.6, 19.6], "Punta Coles": [19.7, 19.8, 19.9, 19.9, 19.8, 19.8, 19.8, 19.8, 19.8, 19.9, 20.0, 20.0, 20.1, 20.1, 20.1, 20.1, 20.1, 20.1, 20.1, 20.0, 20.0, 20.0, 19.9, 19.9]}, "2026-06-18": {"Macabi": [22.9, 22.9, 22.8, 22.8, 22.8, 22.8, 22.8, 22.8, 22.8, 22.8, 22.9, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 22.9, 22.9, 22.9, 22.9, 22.9, 22.8], "Punta San Juan": [19.6, 19.5, 19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4], "Punta Coles": [19.9, 19.8, 19.8, 19.8, 19.8, 19.7, 19.7, 19.7, 19.7, 19.8, 19.8, 19.8, 19.9, 19.9, 19.9, 19.9, 19.8, 19.8, 19.8, 19.8, 19.8, 19.7, 19.7, 19.7]}, "2026-06-19": {"Macabi": [22.8, 22.8, 22.7, 22.7, 22.7, 22.6, 22.6, 22.6, 22.6, 22.7, 22.7, 22.8, 22.8, 22.8, 22.8, 22.8, 22.7, 22.7, 22.7, 22.6, 22.6, 22.6, 22.5, 22.5], "Punta San Juan": [19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2], "Punta Coles": [19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.7, 19.7, 19.8, 19.8, 19.8, 19.8, 19.7, 19.7, 19.7, 19.7, 19.7, 19.7, 19.6, 19.6]}, "2026-06-20": {"Macabi": [22.5, 22.4, 22.4, 22.4, 22.3, 22.3, 22.3, 22.3, 22.3, 22.3, 22.4, 22.4, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.4, 22.4, 22.4, 22.4, 22.3, 22.3], "Punta San Juan": [19.2, 19.2, 19.2, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.0, 19.0, 19.0], "Punta Coles": [19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.7, 19.8, 19.8, 19.9, 19.9, 19.9, 19.9, 19.9, 19.8, 19.8, 19.8, 19.8, 19.7, 19.7, 19.7]}, "2026-06-21": {"Macabi": [22.3, 22.3, 22.3, 22.2, 22.2, 22.2, 22.2, 22.2, 22.2, 22.3, 22.3, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.3, 22.3, 22.3, 22.3, 22.2, 22.2], "Punta San Juan": [19.0, 19.0, 19.0, 18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 19.0, 18.9], "Punta Coles": [19.7, 19.7, 19.7, 19.6, 19.6, 19.6, 19.6, 19.6, 19.7, 19.7, 19.8, 19.9, 19.9, 20.0, 20.0, 19.9, 19.9, 19.8, 19.8, 19.7, 19.7, 19.7, 19.7, 19.6]}, "2026-06-22": {"Macabi": [22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.1, 22.1, 22.2, 22.2, 22.3, 22.4, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.4, 22.4, 22.4, 22.3, 22.3], "Punta San Juan": [18.9, 18.9, 18.9, 18.9, 18.9, 18.9, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.8, 18.7, 18.7, 18.7, 18.7, 18.7, 18.6], "Punta Coles": [19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.5, 19.5, 19.5, 19.5, 19.5, 19.5]}, "2026-06-23": {"Macabi": [22.3, 22.3, 22.3, 22.2, 22.2, 22.2, 22.2, 22.2, 22.2, 22.2, 22.3, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.4, 22.3, 22.3, 22.2, 22.1, 22.0], "Punta San Juan": [18.6, 18.6, 18.6, 18.5, 18.5, 18.5, 18.5, 18.5, 18.5, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3], "Punta Coles": [19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.5, 19.6, 19.6, 19.6, 19.6, 19.6, 19.6, 19.5, 19.5, 19.4, 19.4, 19.3, 19.3, 19.3]}, "2026-06-24": {"Macabi": [22.0, 21.9, 21.9, 21.9, 21.8, 21.8, 21.8, 21.8, 21.9, 21.9, 22.0, 22.0, 22.0, 22.1, 22.1, 22.1, 22.0, 22.0, 22.0, 22.0, 22.0, 21.9, 21.9, 21.9], "Punta San Juan": [18.3, 18.3, 18.3, 18.3, 18.2, 18.2, 18.2, 18.2, 18.2, 18.2, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.2, 18.2, 18.2, 18.2, 18.2, 18.2, 18.2], "Punta Coles": [19.2, 19.2, 19.1, 19.1, 19.1, 19.0, 19.0, 19.0, 19.0, 19.1, 19.1, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.1, 19.1]}, "2026-06-25": {"Macabi": [21.9, 21.9, 21.9, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.9, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 21.9, 21.9, 21.9], "Punta San Juan": [18.2, 18.2, 18.2, 18.2, 18.2, 18.2, 18.2, 18.2, 18.2, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4], "Punta Coles": [19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.2, 19.3, 19.3, 19.4, 19.4, 19.4, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3]}, "2026-06-26": {"Macabi": [21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.9, 22.0, 22.1, 22.1, 22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.0, 22.0, 22.0, 21.9, 21.9], "Punta San Juan": [18.4, 18.4, 18.4, 18.4, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.3], "Punta Coles": [19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.3, 19.4, 19.4, 19.5, 19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3]}, "2026-06-27": {"Macabi": [21.9, 21.9, 21.9, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.8, 21.9, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 22.0, 21.9, 21.9, 21.9], "Punta San Juan": [18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.4, 18.3, 18.3], "Punta Coles": [19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.3, 19.4, 19.4, 19.5, 19.5, 19.5, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3, 19.2, 19.2]}, "2026-06-28": {"Macabi": [21.8, 21.8, 21.8, 21.8, 21.8, 21.7, 21.7, 21.7, 21.7, 21.8, 21.8, 21.8, 21.9, 21.9, 21.9, 21.9, 21.9, 21.9, 21.9, 21.9, 21.9, 21.8, 21.8, 21.8], "Punta San Juan": [18.3, 18.3, 18.3, 18.2, 18.2, 18.2, 18.1, 18.1, 18.1, 18.1, 18.1, 18.1, 18.1, 18.1, 18.1, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 17.9, 17.9, 17.9], "Punta Coles": [19.2, 19.2, 19.2, 19.1, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.2, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2]}, "2026-06-29": {"Macabi": [21.7, 21.7, 21.7, 21.7, 21.7, 21.7, 21.7, 21.7, 21.7, 21.8, 21.9, 22.0, 22.1, 22.1, 22.2, 22.2, 22.2, 22.2, 22.1, 22.1, 22.1, 22.1, 22.0, 22.0], "Punta San Juan": [17.9, 17.9, 17.9, 17.8, 17.8, 17.8, 17.8, 17.8, 17.8, 17.8, 17.9, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 18.0, 17.9, 17.9, 17.9], "Punta Coles": [19.2, 19.2, 19.2, 19.1, 19.1, 19.1, 19.1, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.6, 19.7, 19.7, 19.6, 19.6, 19.6, 19.6, 19.5, 19.5, 19.5, 19.4]}, "2026-06-30": {"Macabi": [22.0, 21.9, 21.9, 21.9, 21.8, 21.8, 21.8, 21.8, 21.9, 22.0, 22.1, 22.1, 22.2, 22.3, 22.3, 22.2, 22.1, 22.1, 22.0, 22.1, 22.3, 22.6, 23.0, 23.3], "Punta San Juan": [17.9, 17.9, 17.9, 17.8, 17.8, 17.8, 17.8, 17.8, 17.8, 17.9, 17.9, 17.9, 18.0, 18.0, 18.0, 18.0, 17.9, 17.9, 17.9, 17.9, 17.9, 17.9, 17.9, 17.9], "Punta Coles": [19.4, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.2, 19.2, 19.2, 19.3, 19.3, 19.4, 19.4, 19.4, 19.4, 19.4, 19.3, 19.3, 19.3, 19.2, 19.2, 19.2, 19.1]}}, "stats": [{"localidad": "Macabi", "latitud": -7.82, "longitud": -79.56, "dias": 30, "media": 22.25, "mediana": 22.24, "std": 0.28, "min_c": 21.7, "max_c": 23.4, "amp": 0.46}, {"localidad": "Punta San Juan", "latitud": -15.38, "longitud": -75.25, "dias": 30, "media": 19.03, "mediana": 19.18, "std": 0.58, "min_c": 17.8, "max_c": 20.1, "amp": 0.26}, {"localidad": "Punta Coles", "latitud": -17.72, "longitud": -71.43, "dias": 30, "media": 19.3, "mediana": 19.31, "std": 0.35, "min_c": 18.6, "max_c": 20.1, "amp": 0.37}], "estaciones": {"Macabi": {"region": "La Libertad (Zona Norte)", "zona": "Norte", "lat": -7.82, "lon": -79.56, "svg_x": 115, "svg_y": 122, "estado_fauna": "Alerta alta — Ausencia preliminar", "hallazgo_clave": "Evaluación IMARPE (jun 2026): no se registró presencia de aves guaneras ni pingüino de Humboldt en Isla Macabí; ejemplares varados en playas de la zona norte con cuadros de debilitamiento por escasez de alimento.", "fuente_bio": "IMARPE (5 jul 2026)"}, "Punta San Juan": {"region": "Ica (Zona Sur-Centro)", "zona": "Sur-Centro", "lat": -15.38, "lon": -75.25, "svg_x": 195, "svg_y": 282, "estado_fauna": "Reducción marcada / Colonia clave", "hallazgo_clave": "Reducción importante de aves guaneras respecto al mes previo y ausencia de pingüino de Humboldt (jun 2026). A fines de 2025 concentró junto con San Fernando y Punta Coles el 89% del lobo marino fino nacional.", "fuente_bio": "IMARPE / AGRORURAL"}, "Punta Coles": {"region": "Moquegua / Ilo (Zona Sur)", "zona": "Sur", "lat": -17.72, "lon": -71.43, "svg_x": 258, "svg_y": 342, "estado_fauna": "Refugio austral / Límite sur", "hallazgo_clave": "Límite sur de distribución nacional del pingüino de Humboldt (SERFOR) y área clave de conservación del lobo marino fino, donde el incremento de +10% en el censo 2025 fue más evidente.", "fuente_bio": "SERFOR / IMARPE"}}, "corr": {"labels": ["Macabi", "Punta San Juan", "Punta Coles"], "values": [[1.0, 0.615, 0.564], [0.615, 1.0, 0.116], [0.564, 0.116, 1.0]]}, "integradas": [{"localidad": "Macabi", "coords": "-7.82°, -79.56°", "tsm_media": 22.25, "tsm_rango": "21.7 – 23.4 °C", "especie": "Aves Guaneras", "fuente": "IMARPE", "periodo": "Junio 2026", "hallazgo": "Sin presencia preliminar de aves guaneras ni pingüino de Humboldt en junio 2026; aves varadas en zona norte con inanición."}, {"localidad": "Punta San Juan", "coords": "-15.38°, -75.25°", "tsm_media": 19.03, "tsm_rango": "17.8 – 20.1 °C", "especie": "Aves Guaneras", "fuente": "IMARPE", "periodo": "Junio 2026", "hallazgo": "Reducción importante de aves guaneras frente al mes anterior y ausencia de pingüino de Humboldt en junio 2026."}, {"localidad": "Punta Coles", "coords": "-17.72°, -71.43°", "tsm_media": 19.3, "tsm_rango": "18.6 – 20.1 °C", "especie": "Pingüino De Humboldt", "fuente": "SERFOR", "periodo": "Dic 2025 – Ene 2026 (Pre-FEN)", "hallazgo": "Límite sur de distribución nacional (Isla Foca a Punta Coles); amenaza por migración y profundización de la anchoveta."}, {"localidad": "Punta San Juan", "coords": "-15.38°, -75.25°", "tsm_media": 19.03, "tsm_rango": "17.8 – 20.1 °C", "especie": "Lobo Marino Fino", "fuente": "IMARPE", "periodo": "Dic 2025 – Ene 2026 (Pre-FEN)", "hallazgo": "Colonia clave (15°–17° S); junto con San Fernando y Punta Coles concentró el 89% de la población nacional en censo 2025."}, {"localidad": "Punta Coles", "coords": "-17.72°, -71.43°", "tsm_media": 19.3, "tsm_rango": "18.6 – 20.1 °C", "especie": "Lobo Marino Fino", "fuente": "IMARPE", "periodo": "Dic 2025 – Ene 2026 (Pre-FEN)", "hallazgo": "Área clave en zona sur (15°–17° S), donde el incremento interanual de +10% en el censo 2025 fue más notorio."}], "indicadores": [{"especie": "Anchoveta (Biomasa Oct 2026 vs Verano 2026)", "categoria": "Recursos Pesqueros", "valor": -27.9, "pre_fen": false, "detalle": "Crucero científico al 7 de octubre de 2026: biomasa acústica de 5.12 M t, 79% juveniles en número y 65% en peso; no se autorizó 2.ª temporada norte-centro.", "fuente": "IPAcuicultura / IMARPE"}, {"especie": "Anchoveta (Biomasa Oct 2026 vs Prom. 1996–2025)", "categoria": "Recursos Pesqueros", "valor": -22.8, "pre_fen": false, "detalle": "Biomasa de octubre 2026 por debajo del promedio histórico de invierno-primavera (1996–2025); cardúmenes profundizados y desplazados al sur.", "fuente": "IPAcuicultura / IMARPE"}, {"especie": "Lobo Chusco (Decesos Ene–Oct 2026 / Censo Mar 2026)", "categoria": "Fauna Marina", "valor": -14.97, "pre_fen": false, "detalle": "10,877 ejemplares muertos entre enero y octubre 2026 (59% de los 18,585 animales costeros muertos), equivalentes al 14.97% del censo mínimo de 72,651 individuos.", "fuente": "El Comercio / IMARPE / SERFOR"}, {"especie": "Bonito (Cuota 2026: 93.2k → 118.2k t)", "categoria": "Recursos Pesqueros", "valor": 26.82, "pre_fen": false, "detalle": "PRODUCE amplió el límite de captura anual 2026 de 93,200 a 118,200 toneladas debido a la mayor disponibilidad costera favorecida por masas de agua cálida.", "fuente": "PRODUCE / IMARPE"}, {"especie": "Lobo Marino Fino [Pre-FEN] (Censo Dic 2025 vs 2024)", "categoria": "Fauna Marina", "valor": 10.0, "pre_fen": true, "detalle": "Línea base previa al inicio de El Niño Costero 2026: censo nacional del 4 al 19 de diciembre de 2025 reportó +10% interanual, con 89% concentrado entre 15° y 17° S.", "fuente": "IMARPE (31 dic 2025)"}], "noticias": [{"id": 1, "categoria": "Fauna Marina", "especie": "Aves Guaneras", "fuente": "IMARPE", "palabras": 782, "nino": true, "temp": false, "url": "https://www.gob.pe/institucion/imarpe/noticias/1415022-evaluaciones-del-imarpe-evidencian-cambios-en-la-disponibilidad-de-alimento-de-aves-guaneras", "extracto": "Evaluaciones del IMARPE evidencian cambios en la disponibilidad de alimento de aves guaneras - Noticias - Instituto del Mar del Perú - Plataforma del Estado Peruano Saltar a contenido principal Texto de búsqueda en gob.pe Inicio El Estado PRODUCE IMARPE Noticias Evaluaciones del IMARPE evidencian cambios en la disponibilidad de alimento de aves guaneras Instituto del Mar del Perú Evaluaciones del IMARPE evidencian cambios en la disponibilidad de alimento de aves guaneras Nota de prensa 5 de julio de 2026 - 7:09 p. m. El Instituto del Mar del Perú - IMARPE, en el marco de las acciones frente al impacto del fenómeno El Niño, lleva a cabo..."}, {"id": 2, "categoria": "Fauna Marina", "especie": "Pingüino De Humboldt", "fuente": "SERFOR", "palabras": 692, "nino": true, "temp": true, "url": "https://www.gob.pe/institucion/serfor/noticias/1333416-serfor-participa-en-el-censo-anual-de-pinguinos-de-humboldt-en-la-costa-peruana", "extracto": "Serfor participa en el censo anual de pingüinos de Humboldt en la costa peruana - Noticias - Servicio Nacional Forestal y de Fauna Silvestre - Plataforma del Estado Peruano Saltar a contenido principal Texto de búsqueda en gob.pe Inicio El Estado MIDAGRI SERFOR Noticias Serfor participa en el censo anual de pingüinos de Humboldt en la costa peruana Servicio Nacional Forestal y de Fauna Silvestre Serfor participa en el censo anual de pingüinos de Humboldt en la costa peruana Nota de prensa Se busca conocer el número actual de la población del pingüino de Humboldt (Spheniscus humboldti) en el Peru. 14 de enero de 2026 - 2:58 p. m. El..."}, {"id": 3, "categoria": "Fauna Marina", "especie": "Lobo Marino Fino", "fuente": "IMARPE", "palabras": 421, "nino": true, "temp": false, "url": "https://www.gob.pe/institucion/imarpe/noticias/1324414-imarpe-realizo-el-censo-poblacional-de-lobos-marinos-finos-2025", "extracto": "IMARPE realizó el censo poblacional de lobos marinos finos 2025 - Noticias - Instituto del Mar del Perú - Plataforma del Estado Peruano Saltar a contenido principal Texto de búsqueda en gob.pe Inicio El Estado PRODUCE IMARPE Noticias IMARPE realizó el censo poblacional de lobos marinos finos 2025 Instituto del Mar del Perú IMARPE realizó el censo poblacional de lobos marinos finos 2025 Nota de prensa 31 de diciembre de 2025 - 10:29 a. m. · El 89 % de la población se concentró entre los 15° y 17° de latitud sur, destacando San Fernando, Punta San Juan y Punta Coles. El Instituto del Mar del Perú (IMARPE) realizó con éxito el Censo Nacional..."}, {"id": 4, "categoria": "Fauna Marina", "especie": "Fauna Costera (Por Revisar)", "fuente": "El Comercio", "palabras": 2128, "nino": true, "temp": true, "url": "https://elcomercio.pe/ecdata/fenomeno-el-nino-mas-de-18-mil-animales-costeros-han-muerto-en-lo-que-va-del-ano-en-el-peru-apuesplan-noticia/", "extracto": "Fenómeno El Niño | Más de 18 mil animales costeros han muerto en lo que va del año en el Perú | EL COMERCIO PERÚ Pregúntale a Merlín IA Pregúntale a Merlín IA Mis beneficios Club Inicia sesión Lo último Para ti Editorial Política Economía Lima Mundo Somos DT Juegos Video Colecciones Newsletter Club El Comercio Entérate de todo, sin límites ni interrupciones Suscríbete por S/12 al mes Iniciar sesión Modo IA Estas leyendo: PERÚ Estados Unidos Para ti Nuevo Edición impresa Video Colecciones El Comercio Newsletters Juegos Club El Comercio Portada Lo último Editorial Opinión Columnistas Voz Universitaria Vuelo de libelo Efemérides El..."}, {"id": 5, "categoria": "Fauna Marina", "especie": "Aves Marinas (Por Revisar)", "fuente": "Actualidad Ambiental", "palabras": 1473, "nino": true, "temp": true, "url": "https://www.actualidadambiental.pe/las-aves-de-el-nino-preludio-a-un-evento-de-proporciones-gigantescas/", "extracto": "Las aves de El Niño: preludio a un evento de proporciones gigantescas Skip to content Bienvenido a Actualidad Ambiental: 4 de diciembre de 2026 Toggle Navigation NOTICIAS ESPECIAL FOTOGRÁFICO ESPECIALES MULTIMEDIA VIDEOS Videos BOLETÍN OPINIÓN REGIONES MADRE DE DIOS LORETO CONTACTO MULTIMEDIA Áreas de Conservación Regional (ACR) Ausangate Bosque Seco Conflicto en La Quebrada Contaminación Lumínica Datos Defensores Ambientales Gobernanza marina Gobierno Abierto Indígenas en Aislamiento (PIACI) La Ruta del Agua en Lima Las Rutas del Oro Mar Tropical de Grau Minería y Fiebre de Oro en Madre de Dios Mosaico Purús Manu Nuestros Humedales..."}, {"id": 6, "categoria": "Fauna Marina", "especie": "Fauna Marina (Por Revisar)", "fuente": "SERFOR", "palabras": 543, "nino": true, "temp": true, "url": "https://www.gob.pe/institucion/serfor/noticias/1420415-serfor-promueve-el-respeto-a-la-fauna-marina-silvestre-ante-los-cambios-climaticos-en-el-litoral", "extracto": "SERFOR promueve el respeto a la fauna marina silvestre ante los cambios climáticos en el litoral - Noticias - Servicio Nacional Forestal y de Fauna Silvestre - Plataforma del Estado Peruano Saltar a contenido principal Texto de búsqueda en gob.pe Inicio El Estado MIDAGRI SERFOR Noticias SERFOR promueve el respeto a la fauna marina silvestre ante los cambios climáticos en el litoral Servicio Nacional Forestal y de Fauna Silvestre SERFOR promueve el respeto a la fauna marina silvestre ante los cambios climáticos en el litoral Nota de prensa Especialistas recuerdan que mantener la distancia y evitar alimentar a los animales protege su salud..."}, {"id": 7, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "INEI", "palabras": 29, "nino": false, "temp": false, "url": "https://www.gob.pe/institucion/inei/noticias/1473910-inei-produccion-nacional-crecio-2-43-en-setiembre-de-2026", "extracto": "En tanto que, la captura de anchoveta para consumo humano indirecto (preparación de harina y aceite de pescado) totalizó 935 toneladas frente a la nula extracción en setiembre 2025."}, {"id": 8, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "IPAcuicultura", "palabras": 57, "nino": false, "temp": false, "url": "https://www.ipacuicultura.com/noticia-75665-seccion-Internacional", "extracto": "El Ministerio de la Producción de Perú (Produce) no autorizará una segunda temporada de pesca de anchoveta ( Engraulis ringens ) en la zona norte-centro del litoral peruano, debido a que la evaluación científica del Instituto del Mar del Perú (Imarpe) ha identificado condiciones biológicas y oceanográficas “que requieren priorizar la protección y sostenibilidad del recurso ”."}, {"id": 9, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "IPAcuicultura", "palabras": 115, "nino": false, "temp": false, "url": "https://www.ipacuicultura.com/noticia-75665-seccion-Internacional", "extracto": "Y es que los resultados del último crucero científico, con información a 7 de octubre de 2026, apuntan a una biomasa acústica de aproximadamente 5,12 millones de toneladas. Esta cifra es 27,9 % inferior a la registrada en el verano de 2026 y 22,8 % menor que el promedio de las biomasas acústicas de invierno-primavera del periodo 1996-2025. A ello se suman indicadores importantes para las decisiones de su gestión: los ejemplares juveniles representan el 79 % en número y el 65 % en peso . Se ha observado también una actividad reproductiva menor a la que es habitual, pero con episodios de desove que indican que la anchoveta está haciendo el..."}, {"id": 10, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "IPAcuicultura", "palabras": 70, "nino": false, "temp": false, "url": "https://www.ipacuicultura.com/noticia-75665-seccion-Internacional", "extracto": "“Esta decisión se sustenta en la evidencia científica y en nuestra responsabilidad de proteger la anchoveta. La elevada presencia de juveniles y las condiciones actuales del mar exigen actuar con prudencia para preservar la capacidad de renovación del recurso. No podemos tomar decisiones pensando únicamente en el corto plazo; debemos cuidar también las posibilidades de pesca de los próximos años”, ha afirmado el viceministro de Pesca y Acuicultura, Jesús Barrientos."}, {"id": 11, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "IPAcuicultura", "palabras": 62, "nino": false, "temp": false, "url": "https://www.ipacuicultura.com/noticia-75665-seccion-Internacional", "extracto": "Imarpe identificó condiciones oceanográficas cálidas anómalas asociadas a cambios en la distribución de la anchoveta , con una mayor concentración cerca de la costa, desplazamiento hacia el sur y una marcada profundización de los cardúmenes. Este escenario ambiental , evaluado junto con la estructura de tallas y otros indicadores biológicos del recurso , refuerza la necesidad de aplicar un enfoque precautorio ."}, {"id": 12, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "IPAcuicultura", "palabras": 85, "nino": false, "temp": false, "url": "https://www.ipacuicultura.com/noticia-75665-seccion-Internacional", "extracto": "A través del Imarpe, avanza Produce, se mantendrá el monitoreo científico permanente de la anchoveta en la zona norte-centro mediante evaluaciones periódicas de su biomasa, estructura de tallas, distribución espacial, comportamiento, actividad reproductiva y relación con las condiciones oceanográficas. Se hará con el objetivo de conocer la evolución del recurso, identificar oportunamente cambios en su disponibilidad y estado biológico, y generar información técnica actualizada para sustentar las decisiones de ordenamiento pesquero, con el proósito de proteger su capacidad de renovación y garantizar su aprovechamiento sostenible."}, {"id": 13, "categoria": "Recursos Pesqueros", "especie": "Anchoveta (Engraulis Ringens)", "fuente": "IPAcuicultura", "palabras": 70, "nino": false, "temp": false, "url": "https://www.ipacuicultura.com/noticia-75665-seccion-Internacional", "extracto": "Recuerdan desde Produce que la protección de la anchoveta es prioritaria por su importancia para la producción de harina y aceite de pescado y por su función ecológica en el ecosistema marino . Y es por ello, concluyen, que la gestión pesquera debe responder a las condiciones reales del recurso, con decisiones basadas en ciencia que permitan preservar su sostenibilidad y las oportunidades de desarrollo del sector a largo plazo."}, {"id": 14, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "El Peruano", "palabras": 93, "nino": true, "temp": false, "url": "https://elperuano.pe/noticia/309921-permiten-pesca-exploratoria-de-recursos-pota-y-bonito", "extracto": "Según la Resolución Ministerial N.º 00418-2026-PRODUCE, la medida busca evaluar los principales indicadores biológico-pesqueros del recurso en sus principales zonas de distribución y captura, en el contexto del fenómeno El Niño (FEN) 2026-2027. Asimismo, Produce autorizó al Imarpe la ejecución de una pesca exploratoria del recurso bonito del 1 al 15 de diciembre de 2026, con un límite total de captura de 5,000 toneladas. La investigación busca analizar la dinámica biológico-pesquera de esta especie, con énfasis en su condición reproductiva, distribución espacial y estructura por tallas, también en el contexto del FEN 2026-2027."}, {"id": 15, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "El Peruano", "palabras": 31, "nino": false, "temp": false, "url": "https://elperuano.pe/noticia/309921-permiten-pesca-exploratoria-de-recursos-pota-y-bonito", "extracto": "Asimismo, Produce autorizó al Imarpe la ejecución de una pesca exploratoria del recurso bonito del 1 al 15 de diciembre de 2026, con un límite total de captura de 5,000 toneladas."}, {"id": 16, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 43, "nino": true, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "PRODUCE autoriza 118 200 toneladas como límite de captura del bonito para el 2026 y refuerza su manejo sostenible ante El Niño - Noticias - Ministerio de la Producción - Plataforma del Estado Peruano Saltar a contenido principal Texto de búsqueda en gob."}, {"id": 17, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 25, "nino": false, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "pe Inicio El Estado PRODUCE Noticias PRODUCE autoriza 118 200 toneladas como límite de captura del bonito para el 2026 y refuerza su manejo sost."}, {"id": 18, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 70, "nino": true, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "Ministerio de la Producción PRODUCE autoriza 118 200 toneladas como límite de captura del bonito para el 2026 y refuerza su manejo sostenible ante El Niño Nota de prensa La medida se sustenta en la evaluación científica de IMARPE y establece un inicio escalonado de la actividad, límites de captura por faena y una distribución de 23 363 toneladas entre los diferentes 16 de agosto de 2026 - 7:09 p."}, {"id": 19, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 51, "nino": true, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "El Ministerio de la Producción (PRODUCE) estableció en 118 200 toneladas el límite de captura del bonito (Sarda chiliensis chiliensis) para el 2026, frente a las 93 200 toneladas fijadas inicialmente, considerando las condiciones oceanográficas asociadas al fenómeno El Niño y las recomendaciones técnico-científicas del Instituto del Mar del Perú (IMARPE)."}, {"id": 20, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 48, "nino": true, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "Según IMARPE, las condiciones generadas por El Niño —como el debilitamiento de los vientos costeros, la disminución del afloramiento de aguas frías y el ingreso de masas de agua cálidas— favorecen una mayor disponibilidad del bonito, y recomendó mantener un enfoque precautorio y monitoreo permanente de la pesquería."}, {"id": 21, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 15, "nino": false, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "Significa ordenar la actividad, proteger el stock y asegurar que el bonito pueda continuar renovándose."}, {"id": 22, "categoria": "Recursos Pesqueros", "especie": "Bonito (Sarda Chiliensis)", "fuente": "PRODUCE", "palabras": 37, "nino": false, "temp": false, "url": "https://www.gob.pe/institucion/produce/noticias/1431008-produce-autoriza-118-200-toneladas-como-limite-de-captura-del-bonito-para-el-2026-y-refuerza-su-manejo-sostenible-ante-el-nino", "extracto": "En ese sentido, la protección del stock desovante y de los ejemplares juveniles, junto con el monitoreo científico y el manejo adaptativo, constituye un componente central para garantizar la sostenibilidad del bonito y de la actividad pesquera."}, {"id": 23, "categoria": "Recursos Pesqueros", "especie": "Pota (Dosidicus Gigas)", "fuente": "La República", "palabras": 59, "nino": true, "temp": true, "url": "https://larepublica.pe/sociedad/2026/11/29/importante-especie-del-mar-peruano-entra-en-alerta-por-el-fenomeno-el-nino-y-el-calentamiento-del-mar-cual-es-y-por-que-sostiene-miles-de-empleos-2852875", "extracto": "La pota , también conocida como calamar gigante , enfrenta amenazas que podrían comprometer su captura sostenible en el mar peruano . El calentamiento asociado al Fenómeno El Niño y la construcción ilegal de embarcaciones artesanales fueron los principales riesgos advertidos durante el Foro Nacional del Calamar Gigante, organizado por la Sociedad Nacional de Pesca Artesanal del Perú (Sonapescal)."}, {"id": 24, "categoria": "Recursos Pesqueros", "especie": "Pota (Dosidicus Gigas)", "fuente": "La República", "palabras": 81, "nino": true, "temp": true, "url": "https://larepublica.pe/sociedad/2026/11/29/importante-especie-del-mar-peruano-entra-en-alerta-por-el-fenomeno-el-nino-y-el-calentamiento-del-mar-cual-es-y-por-que-sostiene-miles-de-empleos-2852875", "extracto": "Martín Salazar, gerente científico del Instituto del Mar del Perú (Imarpe), explicó que el aumento de la temperatura del océano reduce la presencia de nutrientes y modifica la distribución de la pota. Estas variaciones pueden dificultar su localización y alterar los volúmenes de captura. Como antecedente, después del Fenómeno El Niño de 2023, los desembarques pasaron de 621.000 toneladas ese año a 188.000 toneladas en 2024. Posteriormente, la especie mostró una recuperación durante 2025 y alcanzó un nuevo récord de capturas."}, {"id": 25, "categoria": "Recursos Pesqueros", "especie": "Pota (Dosidicus Gigas)", "fuente": "Infobae", "palabras": 51, "nino": true, "temp": false, "url": "https://www.infobae.com/peru/2026/11/28/en-pleno-fenomeno-el-nino-autorizan-pesca-exploratoria-de-bonito-y-pota-para-ver-condiciones-de-captura/", "extracto": "En este contexto de pleno fenómeno El Niño , el Gobierno busca averiguar en qué condiciones se encuentra el mar para recursos como el bonito y la pota , y se ha autorizado al Imarpe ejecución de la tercera pesca exploratoria del recurso calamar gigante o pota y del recurso bonito."}, {"id": 26, "categoria": "Recursos Pesqueros", "especie": "Pota (Dosidicus Gigas)", "fuente": "Infobae", "palabras": 45, "nino": false, "temp": false, "url": "https://www.infobae.com/peru/2026/11/28/en-pleno-fenomeno-el-nino-autorizan-pesca-exploratoria-de-bonito-y-pota-para-ver-condiciones-de-captura/", "extracto": "También se ha autorizado al Instituto del Mar del Perú la ejecución de la tercera pesca exploratoria del recurso calamar gigante o pota ( Dosidicus gigas ) , en el ámbito marítimo de jurisdicción nacional, desde el 1 hasta el 31 de diciembre de 2026."}, {"id": 27, "categoria": "Recursos Pesqueros", "especie": "Pota (Dosidicus Gigas)", "fuente": "Infobae", "palabras": 38, "nino": false, "temp": false, "url": "https://www.infobae.com/peru/2026/11/28/en-pleno-fenomeno-el-nino-autorizan-pesca-exploratoria-de-bonito-y-pota-para-ver-condiciones-de-captura/", "extracto": "Para esta tercera pesca exploratoria del recurso calamar gigante o pota, la cual se realiza con la participación de embarcaciones pesqueras de hasta 32.6 m3 de capacidad de bodega , sus armadores deben cumplir con las siguientes condiciones:"}]};
+
+    const COLOR_VAR = {
+      "Macabi": "var(--macabi)",
+      "Punta San Juan": "var(--psj)",
+      "Punta Coles": "var(--coles)"
+    };
+
+    function getHex(loc) {
+      const s = getComputedStyle(document.documentElement);
+      if (loc === "Macabi") return s.getPropertyValue("--macabi").trim();
+      if (loc === "Punta San Juan") return s.getPropertyValue("--psj").trim();
+      return s.getPropertyValue("--coles").trim();
+    }
+
+    // --- TOOLTIP ---
+    const tip = document.getElementById("tooltip");
+    function showTip(evt, html) {
+      tip.innerHTML = html;
+      tip.style.opacity = "1";
+      let x = evt.clientX + 14;
+      let y = evt.clientY + 14;
+      if (x + 300 > window.innerWidth) x = evt.clientX - 305;
+      if (y + 150 > window.innerHeight) y = evt.clientY - 140;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    }
+    function hideTip() { tip.style.opacity = "0"; }
+
+    // --- THEME TOGGLE ---
+    const btnTheme = document.getElementById("btn-theme");
+    btnTheme.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      btnTheme.textContent = next === "dark" ? "☀️ Modo Claro" : "🌙 Modo Oscuro";
+      renderAllCharts();
+    });
+
+    // --- SCROLL PROGRESS & SPY ---
+    const navLinks = document.querySelectorAll("#nav-links a");
+    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute("href")));
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = pct + "%";
+
+      let currentId = sections[0]?.id;
+      sections.forEach(sec => {
+        if (sec && sec.getBoundingClientRect().top <= 120) currentId = sec.id;
+      });
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+    });
+
+    // Section reveal observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.06 });
+    document.querySelectorAll("section.card").forEach(s => obs.observe(s));
+
+    // --- STATE ---
+    let selectedStation = "Macabi";
+    let activeLoc = "ALL";
+    let showP90 = true;
+    let showBand = true;
+    let selectedDay = 17;
+    let peakPct = 90;
+    let stageMode = "temp";
+    let scatterPair = ["Macabi", "Punta San Juan"];
+    let activeCat = "ALL";
+    let showPreFen = true;
+
+    // --- DYNAMIC PERCENTILE CALCULATOR ---
+    function quantile(arr, q) {
+      const s = [...arr].sort((a, b) => a - b);
+      const pos = (s.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      return s[base + 1] !== undefined ? s[base] + rest * (s[base + 1] - s[base]) : s[base];
+    }
+
+    function computePeaks(pct) {
+      const q = pct / 100;
+      const res = { thresholds: {}, stages: [], dayMap: {} };
+      DATA.locs.forEach(loc => {
+        const pts = DATA.series[loc];
+        const th = quantile(pts.map(p => p.prom), q);
+        res.thresholds[loc] = Number(th.toFixed(2));
+        const peakDays = pts.filter(p => p.prom >= th - 1e-9).map(p => p.dia);
+        const fIni = Math.min(...peakDays);
+        const fFin = Math.max(...peakDays);
+
+        const gAntes = [], gDurante = [], gDespues = [];
+        res.dayMap[loc] = {};
+        pts.forEach(p => {
+          const isPeak = p.prom >= th - 1e-9;
+          let etapa = "Durante el pico";
+          if (p.dia < fIni) { etapa = "Antes del pico"; gAntes.push(p.prom); }
+          else if (p.dia <= fFin) { etapa = "Durante el pico"; gDurante.push(p.prom); }
+          else { etapa = "Después del pico"; gDespues.push(p.prom); }
+          res.dayMap[loc][p.dia] = { isPeak, etapa };
+        });
+
+        const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
+        const mA = avg(gAntes), mD = avg(gDurante), mP = avg(gDespues);
+        const varAD = (mA && mD) ? ((mD - mA) / mA * 100) : 0;
+        const varDP = (mD && mP) ? ((mP - mD) / mD * 100) : 0;
+        res.stages.push({
+          localidad: loc,
+          th: Number(th.toFixed(2)),
+          rangoPico: `${fIni}–${fFin} jun`,
+          nA: gAntes.length, nD: gDurante.length, nP: gDespues.length,
+          antes: mA ? Number(mA.toFixed(2)) : null,
+          durante: mD ? Number(mD.toFixed(2)) : null,
+          despues: mP ? Number(mP.toFixed(2)) : null,
+          varAD: Number(varAD.toFixed(2)),
+          varDP: Number(varDP.toFixed(2))
+        });
+      });
+      return res;
+    }
+
+    // --- 1. RENDER PERU MAP & STATION CARDS ---
+    function renderMapAndCards() {
+      const g = document.getElementById("map-stations");
+      let svgOut = "";
+      DATA.locs.forEach(loc => {
+        const st = DATA.estaciones[loc];
+        const stat = DATA.stats.find(s => s.localidad === loc);
+        const col = getHex(loc);
+        const isSel = selectedStation === loc;
+        const r = isSel ? 11 : 8;
+        svgOut += `
+          <g class="map-node" data-loc="${loc}" style="cursor:pointer;">
+            <circle cx="${st.svg_x}" cy="${st.svg_y}" r="${isSel ? 24 : 16}" fill="${col}" opacity="${isSel ? 0.28 : 0.16}"/>
+            <circle cx="${st.svg_x}" cy="${st.svg_y}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="${isSel ? 2.8 : 1.8}" filter="url(#glow)"/>
+            <rect x="${st.svg_x - 98}" y="${st.svg_y - 16}" width="86" height="32" rx="7" fill="rgba(6,20,40,0.88)" stroke="${col}" stroke-width="${isSel ? 1.8 : 1}"/>
+            <text x="${st.svg_x - 55}" y="${st.svg_y - 3}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="800">${loc}</text>
+            <text x="${st.svg_x - 55}" y="${st.svg_y + 10}" text-anchor="middle" fill="${col}" font-size="9.5" font-weight="800">${stat.media.toFixed(2)} °C</text>
+          </g>`;
+      });
+      g.innerHTML = svgOut;
+
+      g.querySelectorAll(".map-node").forEach(el => {
+        el.addEventListener("click", () => selectStation(el.dataset.loc));
+      });
+
+      const cardsWrap = document.getElementById("station-cards");
+      cardsWrap.innerHTML = DATA.locs.map(loc => {
+        const st = DATA.estaciones[loc];
+        const stat = DATA.stats.find(s => s.localidad === loc);
+        const col = COLOR_VAR[loc];
+        const isSel = selectedStation === loc;
+        return `
+          <div class="st-card ${isSel ? 'selected' : ''}" data-loc="${loc}">
+            <div class="st-head">
+              <div class="st-title">
+                <span class="dot" style="background:${col}; width:12px; height:12px;"></span>
+                ${loc} <span class="tag tag-neu">${st.zona}</span>
+              </div>
+              <div class="st-temp" style="color:${col}">${stat.media.toFixed(2)} °C</div>
+            </div>
+            <div class="st-meta">${st.region} · Coords: ${st.lat}°, ${st.lon}° · Rango: ${stat.min_c.toFixed(1)}–${stat.max_c.toFixed(1)} °C · <strong>${st.estado_fauna}</strong></div>
+            <div class="st-bio">${st.hallazgo_clave} <span style="color:var(--muted); font-size:0.78rem;">(${st.fuente_bio})</span></div>
+          </div>`;
+      }).join("");
+
+      cardsWrap.querySelectorAll(".st-card").forEach(el => {
+        el.addEventListener("click", () => selectStation(el.dataset.loc));
+      });
+    }
+
+    function selectStation(loc) {
+      selectedStation = loc;
+      renderMapAndCards();
+    }
+
+    // --- 2. RENDER DAILY SERIES + 24H HOURLY INSPECTOR ---
+    function renderStatsTable() {
+      const tbody = document.getElementById("tbody-stats");
+      tbody.innerHTML = DATA.stats.map(s => `
+        <tr>
+          <td><span class="dot" style="background:${COLOR_VAR[s.localidad]}; margin-right:6px;"></span><strong>${s.localidad}</strong></td>
+          <td class="num">${s.latitud.toFixed(2)}°</td>
+          <td class="num">${s.longitud.toFixed(2)}°</td>
+          <td class="num"><strong>${s.media.toFixed(2)}</strong></td>
+          <td class="num">${s.mediana.toFixed(2)}</td>
+          <td class="num">${s.std.toFixed(2)}</td>
+          <td class="num">${s.min_c.toFixed(1)}</td>
+          <td class="num">${s.max_c.toFixed(1)}</td>
+          <td class="num">${s.amp.toFixed(2)} °C</td>
+        </tr>`).join("");
+    }
+
+    function renderSerie() {
+      const pk = computePeaks(peakPct);
+      const svg = document.getElementById("svg-serie");
+      const W = 1000, H = 385;
+      const m = { top: 24, right: 32, bottom: 48, left: 58 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+
+      const locs = activeLoc === "ALL" ? DATA.locs : [activeLoc];
+      let vals = [];
+      locs.forEach(l => DATA.series[l].forEach(p => { vals.push(p.min, p.max); }));
+      const yMin = Math.floor(Math.min(...vals) * 2) / 2 - 0.3;
+      const yMax = Math.ceil(Math.max(...vals) * 2) / 2 + 0.3;
+
+      const xScale = d => m.left + ((d - 1) / 29) * pw;
+      const yScale = v => m.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--grid-line").trim();
+      const mutedCol = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+      const textCol = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+
+      let out = "";
+      // Highlight selected day column
+      const selX = xScale(selectedDay);
+      out += `<line x1="${selX}" y1="${m.top}" x2="${selX}" y2="${m.top + ph}" stroke="${getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}" stroke-width="2" stroke-dasharray="4,3" opacity="0.55"/>`;
+
+      // Grid Y
+      const steps = 6;
+      for (let i = 0; i <= steps; i++) {
+        const val = yMin + (i / steps) * (yMax - yMin);
+        const y = yScale(val);
+        out += `<line x1="${m.left}" y1="${y}" x2="${W - m.right}" y2="${y}" stroke="${gridCol}" stroke-width="1"/>`;
+        out += `<text x="${m.left - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="${mutedCol}">${val.toFixed(1)}°</text>`;
+      }
+
+      // Ticks X
+      for (let d = 1; d <= 30; d += 2) {
+        const x = xScale(d);
+        out += `<text x="${x}" y="${m.top + ph + 20}" text-anchor="middle" font-size="11" fill="${mutedCol}">${String(d).padStart(2,'0')}/06</text>`;
+      }
+      out += `<text x="${m.left + pw/2}" y="${H - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${mutedCol}">Fecha (Junio 2026) — Haz clic en un día para ver su ciclo horario abajo</text>`;
+
+      // Min-max bands
+      if (showBand) {
+        locs.forEach(l => {
+          const pts = DATA.series[l];
+          const col = getHex(l);
+          const upper = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.dia).toFixed(1)} ${yScale(p.max).toFixed(1)}`).join(" ");
+          const lower = [...pts].reverse().map(p => `L ${xScale(p.dia).toFixed(1)} ${yScale(p.min).toFixed(1)}`).join(" ");
+          out += `<path d="${upper} ${lower} Z" fill="${col}" opacity="0.11"/>`;
+        });
+      }
+
+      // Percentile thresholds
+      if (showP90) {
+        locs.forEach(l => {
+          const col = getHex(l);
+          const th = pk.thresholds[l];
+          const y = yScale(th);
+          out += `<line x1="${m.left}" y1="${y}" x2="${W - m.right}" y2="${y}" stroke="${col}" stroke-width="1.35" stroke-dasharray="6,4" opacity="0.7"/>`;
+          out += `<text x="${W - m.right - 4}" y="${y - 5}" text-anchor="end" font-size="10.5" font-weight="700" fill="${col}">P${peakPct} ${l}: ${th.toFixed(2)}°C</text>`;
+        });
+      }
+
+      // Lines & dots
+      locs.forEach(l => {
+        const pts = DATA.series[l];
+        const col = getHex(l);
+        const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xScale(p.dia).toFixed(1)} ${yScale(p.prom).toFixed(1)}`).join(" ");
+        out += `<path d="${pathD}" fill="none" stroke="${col}" stroke-width="2.7" stroke-linejoin="round"/>`;
+        pts.forEach((p, idx) => {
+          const cx = xScale(p.dia).toFixed(1);
+          const cy = yScale(p.prom).toFixed(1);
+          const info = pk.dayMap[l][p.dia];
+          const isSelDay = p.dia === selectedDay;
+          const r = isSelDay ? 7 : (info.isPeak ? 5.8 : 3.7);
+          const stroke = info.isPeak ? textCol : "#ffffff";
+          const sw = isSelDay ? 2.6 : (info.isPeak ? 2 : 1.2);
+          out += `<circle class="pt-day" data-loc="${l}" data-dia="${p.dia}" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="${stroke}" stroke-width="${sw}" style="cursor:pointer"/>`;
+        });
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".pt-day").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const l = el.dataset.loc;
+          const p = DATA.series[l][Number(el.dataset.idx)];
+          const info = pk.dayMap[l][p.dia];
+          showTip(evt, `
+            <strong>${l} · ${p.fecha}</strong><br/>
+            TSM promedio: <strong>${p.prom.toFixed(2)} °C</strong><br/>
+            Rango diario: ${p.min.toFixed(1)} – ${p.max.toFixed(1)} °C (Δ ${p.amp.toFixed(2)}°)<br/>
+            Etapa (P${peakPct}): <strong>${info.etapa}</strong> ${info.isPeak ? "🔥" : ""}<br/>
+            <span style="color:#94a3b8;font-size:0.75rem">Clic para ver las 24 horas de este día</span>
+          `);
+        });
+        el.addEventListener("mouseleave", hideTip);
+        el.addEventListener("click", () => {
+          selectedDay = Number(el.dataset.dia);
+          document.getElementById("day-slider").value = selectedDay;
+          renderSerie();
+          renderHourly();
+        });
+      });
+    }
+
+    function renderHourly() {
+      const fechaStr = `2026-06-${String(selectedDay).padStart(2, '0')}`;
+      document.getElementById("hourly-date-label").textContent = fechaStr;
+      const dayData = DATA.horarias[fechaStr];
+
+      const locs = activeLoc === "ALL" ? DATA.locs : [activeLoc];
+      const maxMac = Math.max(...dayData["Macabi"]);
+      const minPsj = Math.min(...dayData["Punta San Juan"]);
+      document.getElementById("hourly-summary").textContent =
+        `Registro horario real (Open-Meteo): máx. Macabi ${maxMac.toFixed(1)} °C · mín. Punta San Juan ${minPsj.toFixed(1)} °C`;
+
+      const svg = document.getElementById("svg-hourly");
+      const W = 960, H = 225;
+      const m = { top: 18, right: 26, bottom: 38, left: 54 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+
+      let allV = [];
+      locs.forEach(l => allV.push(...dayData[l]));
+      const yMin = Math.floor(Math.min(...allV) * 2) / 2 - 0.3;
+      const yMax = Math.ceil(Math.max(...allV) * 2) / 2 + 0.3;
+
+      const xScale = h => m.left + (h / 23) * pw;
+      const yScale = v => m.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--grid-line").trim();
+      const mutedCol = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+
+      let out = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = yMin + (i / 4) * (yMax - yMin);
+        const y = yScale(val);
+        out += `<line x1="${m.left}" y1="${y}" x2="${W - m.right}" y2="${y}" stroke="${gridCol}"/>`;
+        out += `<text x="${m.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="${mutedCol}">${val.toFixed(1)}°</text>`;
+      }
+      for (let h = 0; h < 24; h += 2) {
+        const x = xScale(h);
+        out += `<text x="${x}" y="${m.top + ph + 18}" text-anchor="middle" font-size="10.5" fill="${mutedCol}">${String(h).padStart(2,'0')}:00</text>`;
+      }
+
+      locs.forEach(l => {
+        const arr = dayData[l];
+        const col = getHex(l);
+        const pathD = arr.map((v, h) => `${h === 0 ? 'M' : 'L'} ${xScale(h).toFixed(1)} ${yScale(v).toFixed(1)}`).join(" ");
+        out += `<path d="${pathD}" fill="none" stroke="${col}" stroke-width="2.4"/>`;
+        arr.forEach((v, h) => {
+          out += `<circle class="pt-hr" data-loc="${l}" data-h="${h}" data-v="${v}" cx="${xScale(h).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="3.4" fill="${col}" style="cursor:pointer"/>`;
+        });
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".pt-hr").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const l = el.dataset.loc;
+          const h = String(el.dataset.h).padStart(2, '0');
+          showTip(evt, `<strong>${l} · ${fechaStr} ${h}:00</strong><br/>TSM horaria: <strong>${Number(el.dataset.v).toFixed(1)} °C</strong>`);
+        });
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    // --- 3. RENDER DYNAMIC PEAKS SECTION ---
+    function renderPicos() {
+      const pk = computePeaks(peakPct);
+      document.getElementById("pct-badge").textContent = "P" + peakPct;
+      document.getElementById("pct-thresholds-info").innerHTML =
+        DATA.locs.map(l => `<span style="color:${COLOR_VAR[l]}">● ${l}: ≥ ${pk.thresholds[l].toFixed(2)} °C</span>`).join(" &nbsp;·&nbsp; ");
+
+      // Update KPI card dynamically
+      const best = [...pk.stages].sort((a, b) => b.varAD - a.varAD)[0];
+      document.getElementById("kpi-salto").textContent = `+${best.varAD.toFixed(2)}%`;
+      document.getElementById("kpi-salto-sub").textContent = `${best.localidad} con umbral P${peakPct} (${best.antes} → ${best.durante} °C)`;
+
+      // Table
+      document.getElementById("tbody-etapas").innerHTML = pk.stages.map(e => `
+        <tr>
+          <td><strong>${e.localidad}</strong><br/><span style="font-size:0.74rem; color:var(--muted)">Pico: ${e.rangoPico}</span></td>
+          <td class="num">${e.antes !== null ? e.antes.toFixed(2) + '°' : '—'} <span style="font-size:0.72rem; color:var(--muted)">(${e.nA}d)</span></td>
+          <td class="num"><strong>${e.durante !== null ? e.durante.toFixed(2) + '°' : '—'}</strong> <span style="font-size:0.72rem; color:var(--muted)">(${e.nD}d)</span></td>
+          <td class="num">${e.despues !== null ? e.despues.toFixed(2) + '°' : '—'} <span style="font-size:0.72rem; color:var(--muted)">(${e.nP}d)</span></td>
+          <td class="num"><span class="tag tag-pos">+${e.varAD.toFixed(2)}%</span></td>
+          <td class="num"><span class="tag tag-neg">${e.varDP.toFixed(2)}%</span></td>
+        </tr>`).join("");
+
+      document.getElementById("picos-nota").innerHTML =
+        `<strong>Ventanas pico detectadas (≥ P${peakPct}):</strong> ` +
+        pk.stages.map(e => `${e.localidad} (${e.rangoPico}, ${e.nD} días)`).join(" · ") + ".";
+
+      // Chart
+      const svg = document.getElementById("svg-etapas");
+      const W = 540, H = 325;
+      const m = { top: 26, right: 20, bottom: 48, left: 52 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+      const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--grid-line").trim();
+      const mutedCol = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+      const textCol = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+
+      let out = "";
+      if (stageMode === "temp") {
+        document.getElementById("stage-legend").innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#64748b"></span> Antes del pico</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--macabi)"></span> Durante el pico</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--psj)"></span> Después del pico</span>`;
+        const yMin = 17.5, yMax = 23.6;
+        const yScale = v => m.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+        for (let v = 18; v <= 23.5; v += 1) {
+          const y = yScale(v);
+          out += `<line x1="${m.left}" y1="${y}" x2="${W - m.right}" y2="${y}" stroke="${gridCol}"/>`;
+          out += `<text x="${m.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="${mutedCol}">${v}°</text>`;
+        }
+        const gw = pw / pk.stages.length;
+        const bw = 34;
+        const cols = ["#64748b", getHex("Macabi"), getHex("Punta San Juan")];
+        const keys = ["antes", "durante", "despues"];
+        pk.stages.forEach((e, gi) => {
+          const cx = m.left + gw * gi + gw / 2;
+          out += `<text x="${cx}" y="${H - 16}" text-anchor="middle" font-size="12" font-weight="700" fill="${textCol}">${e.localidad}</text>`;
+          keys.forEach((k, si) => {
+            const val = e[k];
+            if (val === null) return;
+            const x = cx - (bw * 1.5 + 6) + si * (bw + 6);
+            const y = yScale(val);
+            out += `<rect class="bar-st" data-gi="${gi}" data-k="${k}" x="${x}" y="${y}" width="${bw}" height="${m.top + ph - y}" rx="5" fill="${cols[si]}" style="cursor:pointer"/>`;
+            out += `<text x="${x + bw/2}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${textCol}">${val.toFixed(2)}</text>`;
+          });
+        });
+      } else {
+        document.getElementById("stage-legend").innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:var(--macabi)"></span> Salto Antes → Durante (%)</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--psj)"></span> Caída Durante → Después (%)</span>`;
+        const yMin = -5, yMax = 5;
+        const yScale = v => m.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+        const y0 = yScale(0);
+        [-4, -2, 0, 2, 4].forEach(v => {
+          const y = yScale(v);
+          out += `<line x1="${m.left}" y1="${y}" x2="${W - m.right}" y2="${y}" stroke="${v === 0 ? textCol : gridCol}" stroke-width="${v === 0 ? 1.5 : 1}"/>`;
+          out += `<text x="${m.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="${mutedCol}">${v > 0 ? '+' + v : v}%</text>`;
+        });
+        const gw = pw / pk.stages.length;
+        const bw = 42;
+        pk.stages.forEach((e, gi) => {
+          const cx = m.left + gw * gi + gw / 2;
+          out += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="${textCol}">${e.localidad}</text>`;
+          // Var Antes->Durante (positive)
+          const h1 = Math.abs(yScale(e.varAD) - y0);
+          const y1 = e.varAD >= 0 ? yScale(e.varAD) : y0;
+          out += `<rect x="${cx - bw - 4}" y="${y1}" width="${bw}" height="${h1}" rx="5" fill="${getHex('Macabi')}"/>`;
+          out += `<text x="${cx - bw/2 - 4}" y="${y1 - 5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${getHex('Macabi')}">+$${e.varAD.toFixed(2)}%</text>`.replace("+$", "+");
+          // Var Durante->Despues (negative)
+          const h2 = Math.abs(yScale(e.varDP) - y0);
+          const y2 = e.varDP >= 0 ? yScale(e.varDP) : y0;
+          out += `<rect x="${cx + 4}" y="${y2}" width="${bw}" height="${h2}" rx="5" fill="${getHex('Punta San Juan')}"/>`;
+          out += `<text x="${cx + bw/2 + 4}" y="${y2 + h2 + 13}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${getHex('Punta San Juan')}">${e.varDP.toFixed(2)}%</text>`;
+        });
+      }
+      svg.innerHTML = out;
+    }
+
+    // --- 4. HEATMAP + INTERACTIVE SCATTER PLOT + INTEGRATED TABLE ---
+    function renderHeatmap() {
+      const wrap = document.getElementById("hm-container");
+      const labels = DATA.corr.labels;
+      let html = `<div></div>` + labels.map(l => `<div class="hm-h">${l}</div>`).join("");
+      DATA.corr.values.forEach((row, r) => {
+        html += `<div class="hm-r">${labels[r]}</div>`;
+        row.forEach((val, c) => {
+          const isPair = (scatterPair[0] === labels[r] && scatterPair[1] === labels[c]) ||
+                         (scatterPair[0] === labels[c] && scatterPair[1] === labels[r]);
+          const alpha = Math.max(0.16, val);
+          const bg = `rgba(13, 148, 136, ${alpha.toFixed(2)})`;
+          const fg = val > 0.52 ? "#ffffff" : (document.documentElement.getAttribute("data-theme") === "dark" ? "#f1f5f9" : "#0b2545");
+          html += `<div class="hm-cell ${isPair && r !== c ? 'active-pair' : ''}" data-a="${labels[r]}" data-b="${labels[c]}" style="background:${bg}; color:${fg};">
+                    <span>${val.toFixed(3)}</span>
+                    <span class="sub">${r === c ? 'identidad' : 'ver dispersión'}</span>
+                   </div>`;
+        });
+      });
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll(".hm-cell").forEach(el => {
+        el.addEventListener("click", () => {
+          const a = el.dataset.a, b = el.dataset.b;
+          if (a === b) return;
+          scatterPair = [a, b];
+          renderHeatmap();
+          renderScatter();
+        });
+      });
+    }
+
+    function renderScatter() {
+      const [locX, locY] = scatterPair;
+      const sx = DATA.series[locX];
+      const sy = DATA.series[locY];
+      const idxA = DATA.corr.labels.indexOf(locX);
+      const idxB = DATA.corr.labels.indexOf(locY);
+      const rVal = DATA.corr.values[idxA][idxB];
+
+      document.getElementById("scatter-title").textContent =
+        `Dispersión diaria: ${locX} vs ${locY} (Pearson r = ${rVal.toFixed(3)})`;
+
+      const svg = document.getElementById("svg-scatter");
+      const W = 500, H = 285;
+      const m = { top: 20, right: 24, bottom: 44, left: 54 };
+      const pw = W - m.left - m.right;
+      const ph = H - m.top - m.bottom;
+
+      const xs = sx.map(p => p.prom), ys = sy.map(p => p.prom);
+      const xMin = Math.min(...xs) - 0.15, xMax = Math.max(...xs) + 0.15;
+      const yMin = Math.min(...ys) - 0.15, yMax = Math.max(...ys) + 0.15;
+
+      const xScale = v => m.left + ((v - xMin) / (xMax - xMin)) * pw;
+      const yScale = v => m.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--grid-line").trim();
+      const mutedCol = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+      const accentCol = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+
+      // Linear regression OLS
+      const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+      let num = 0, den = 0;
+      for (let i = 0; i < xs.length; i++) {
+        num += (xs[i] - mx) * (ys[i] - my);
+        den += (xs[i] - mx) ** 2;
+      }
+      const slope = den ? num / den : 0;
+      const intercept = my - slope * mx;
+
+      let out = "";
+      for (let i = 0; i <= 4; i++) {
+        const xv = xMin + (i / 4) * (xMax - xMin);
+        const yv = yMin + (i / 4) * (yMax - yMin);
+        out += `<line x1="${xScale(xv)}" y1="${m.top}" x2="${xScale(xv)}" y2="${m.top + ph}" stroke="${gridCol}"/>`;
+        out += `<line x1="${m.left}" y1="${yScale(yv)}" x2="${W - m.right}" y2="${yScale(yv)}" stroke="${gridCol}"/>`;
+        out += `<text x="${xScale(xv)}" y="${m.top + ph + 16}" text-anchor="middle" font-size="10.5" fill="${mutedCol}">${xv.toFixed(1)}°</text>`;
+        out += `<text x="${m.left - 8}" y="${yScale(yv) + 4}" text-anchor="end" font-size="10.5" fill="${mutedCol}">${yv.toFixed(1)}°</text>`;
+      }
+
+      out += `<text x="${m.left + pw/2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${mutedCol}">TSM ${locX} (°C)</text>`;
+      out += `<text x="14" y="${m.top + ph/2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${mutedCol}" transform="rotate(-90 14 ${m.top + ph/2})">TSM ${locY} (°C)</text>`;
+
+      // Regression line
+      const ry1 = slope * xMin + intercept;
+      const ry2 = slope * xMax + intercept;
+      out += `<line x1="${xScale(xMin)}" y1="${yScale(ry1)}" x2="${xScale(xMax)}" y2="${yScale(ry2)}" stroke="${getHex('Macabi')}" stroke-width="2" stroke-dasharray="6,4"/>`;
+
+      // Points
+      for (let i = 0; i < sx.length; i++) {
+        const cx = xScale(xs[i]).toFixed(1);
+        const cy = yScale(ys[i]).toFixed(1);
+        out += `<circle class="pt-sc" data-i="${i}" cx="${cx}" cy="${cy}" r="5" fill="${accentCol}" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.2" style="cursor:pointer"/>`;
+      }
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".pt-sc").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const i = Number(el.dataset.i);
+          showTip(evt, `<strong>${sx[i].fecha}</strong><br/>${locX}: <strong>${xs[i].toFixed(2)} °C</strong><br/>${locY}: <strong>${ys[i].toFixed(2)} °C</strong>`);
+        });
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    function renderIntegratedTable() {
+      document.getElementById("tbody-integrada").innerHTML = DATA.integradas.map(r => `
+        <tr>
+          <td><span class="dot" style="background:${COLOR_VAR[r.localidad]}; margin-right:6px;"></span><strong>${r.localidad}</strong><br/><span style="font-size:0.74rem; color:var(--muted)">${r.coords}</span></td>
+          <td class="num"><strong>${r.tsm_media.toFixed(2)} °C</strong><br/><span style="font-size:0.73rem; color:var(--muted)">${r.tsm_rango}</span></td>
+          <td><strong>${r.especie}</strong></td>
+          <td><span class="tag ${r.periodo.includes('Pre-FEN') ? 'tag-base' : 'tag-neu'}">${r.periodo}</span></td>
+          <td>${r.fuente}</td>
+          <td style="font-size:0.83rem">${r.hallazgo}</td>
+        </tr>`).join("");
+    }
+
+    // --- 5. SPECIES CHART & NEWS EXPLORER ---
+    function renderEspeciesChart() {
+      const svg = document.getElementById("svg-especies");
+      let items = DATA.indicadores.filter(d => (activeCat === "ALL" || d.categoria === activeCat) && (showPreFen || !d.pre_fen));
+      items.sort((a, b) => a.valor - b.valor);
+
+      const W = 980;
+      const rowH = 50;
+      const m = { top: 18, right: 88, bottom: 42, left: 325 };
+      const H = Math.max(150, m.top + m.bottom + items.length * rowH);
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const pw = W - m.left - m.right;
+      const xScale = v => m.left + ((v + 35) / 70) * pw;
+      const x0 = xScale(0);
+
+      const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--grid-line").trim();
+      const mutedCol = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+      const textCol = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+      const slateCol = getComputedStyle(document.documentElement).getPropertyValue("--slate").trim();
+
+      let out = "";
+      [-30, -20, -10, 0, 10, 20, 30].forEach(t => {
+        const x = xScale(t);
+        out += `<line x1="${x}" y1="${m.top}" x2="${x}" y2="${H - m.bottom}" stroke="${t === 0 ? textCol : gridCol}" stroke-width="${t === 0 ? 1.6 : 1}"/>`;
+        out += `<text x="${x}" y="${H - m.bottom + 18}" text-anchor="middle" font-size="11.5" fill="${mutedCol}">${t > 0 ? '+' + t : t}%</text>`;
+      });
+      out += `<text x="${x0}" y="${H - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="${mutedCol}">Variación porcentual reportada (%)</text>`;
+
+      items.forEach((d, i) => {
+        const y = m.top + i * rowH + 9;
+        const bh = 28;
+        const isPos = d.valor >= 0;
+        const x = isPos ? x0 : xScale(d.valor);
+        const w = Math.abs(xScale(d.valor) - x0);
+        const fill = d.pre_fen ? slateCol : (isPos ? getHex("Punta San Juan") : getHex("Macabi"));
+
+        out += `<text x="${m.left - 12}" y="${y + 18}" text-anchor="end" font-size="12.2" font-weight="700" fill="${textCol}">${d.especie}</text>`;
+        out += `<rect class="bar-esp" data-i="${i}" x="${x}" y="${y}" width="${w}" height="${bh}" rx="6" fill="${fill}" style="cursor:pointer"/>`;
+        const lx = isPos ? x + w + 8 : x - 8;
+        out += `<text x="${lx}" y="${y + 18}" text-anchor="${isPos ? 'start' : 'end'}" font-size="12" font-weight="800" fill="${fill}">${isPos ? '+' : ''}${d.valor.toFixed(2)}%</text>`;
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll(".bar-esp").forEach(el => {
+        el.addEventListener("mousemove", evt => {
+          const d = items[Number(el.dataset.i)];
+          showTip(evt, `
+            <strong>${d.especie}</strong><br/>
+            Variación: <strong>${d.valor >= 0 ? '+' : ''}${d.valor.toFixed(2)}%</strong><br/>
+            ${d.detalle}<br/>
+            <span style="color:#94a3b8">Fuente: ${d.fuente}</span>
+          `);
+        });
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    function renderNews() {
+      const q = document.getElementById("news-search").value.trim().toLowerCase();
+      const onlyNino = document.getElementById("flt-nino").checked;
+      const onlyTemp = document.getElementById("flt-temp").checked;
+
+      const filtered = DATA.noticias.filter(n => {
+        if (activeCat !== "ALL" && n.categoria !== activeCat) return false;
+        if (onlyNino && !n.nino) return false;
+        if (onlyTemp && !n.temp) return false;
+        if (q) {
+          const hay = (n.especie + " " + n.fuente + " " + n.extracto + " " + n.categoria).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("news-count").textContent = `${filtered.length} de ${DATA.noticias.length} registros`;
+      const grid = document.getElementById("news-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="padding:1.5rem; color:var(--muted);">No se encontraron registros con esos filtros.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(n => `
+        <div class="news-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+              <span class="tag ${n.categoria === 'Fauna Marina' ? 'tag-neu' : 'tag-pos'}">${n.categoria}</span>
+              <span style="font-size:0.75rem; color:var(--muted); font-weight:700;">${n.fuente}</span>
+            </div>
+            <div style="font-weight:800; font-size:0.93rem; margin-bottom:0.35rem;">${n.especie}</div>
+            <p class="news-excerpt">${n.extracto}</p>
+          </div>
+          <div class="news-foot">
+            <span>${n.palabras} palabras ${n.nino ? '· El Niño' : ''} ${n.temp ? '· Temp' : ''}</span>
+            <button class="news-link" data-id="${n.id}">Leer extracto →</button>
+          </div>
+        </div>`).join("");
+
+      grid.querySelectorAll(".news-link").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = DATA.noticias.find(x => x.id === Number(btn.dataset.id));
+          document.getElementById("m-cat").textContent = `${item.categoria} · ${item.fuente}`;
+          document.getElementById("m-title").textContent = item.especie;
+          document.getElementById("m-meta").textContent = `${item.palabras} palabras · Menciona El Niño: ${item.nino ? 'Sí' : 'No'} · Menciona Temperatura: ${item.temp ? 'Sí' : 'No'}`;
+          document.getElementById("m-body").textContent = item.extracto;
+          document.getElementById("m-url").href = item.url;
+          document.getElementById("news-modal").classList.add("open");
+        });
+      });
+    }
+
+    // Modal close
+    const modal = document.getElementById("news-modal");
+    document.getElementById("m-close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // --- CSV EXPORT ---
+    document.getElementById("btn-csv").addEventListener("click", () => {
+      const pk = computePeaks(peakPct);
+      const header = ["localidad", "umbral_P" + peakPct + "_C", "ventana_pico", "tsm_antes_C", "tsm_durante_C", "tsm_despues_C", "var_pct_antes_a_pico", "var_pct_pico_a_despues"];
+      const rows = pk.stages.map(e => [e.localidad, e.th, e.rangoPico, e.antes ?? "", e.durante ?? "", e.despues ?? "", e.varAD, e.varDP].join(","));
+      const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `resumen_picos_tsm_P${peakPct}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // --- EVENT LISTENERS ---
+    document.querySelectorAll("#loc-controls button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#loc-controls button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLoc = btn.dataset.loc;
+        renderSerie();
+        renderHourly();
+      });
+    });
+
+    document.getElementById("chk-p90").addEventListener("change", e => { showP90 = e.target.checked; renderSerie(); });
+    document.getElementById("chk-band").addEventListener("change", e => { showBand = e.target.checked; renderSerie(); });
+    document.getElementById("day-slider").addEventListener("input", e => {
+      selectedDay = Number(e.target.value);
+      renderSerie();
+      renderHourly();
+    });
+
+    document.getElementById("pct-slider").addEventListener("input", e => {
+      peakPct = Number(e.target.value);
+      renderSerie();
+      renderPicos();
+    });
+
+    document.querySelectorAll("#stage-mode-controls button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#stage-mode-controls button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stageMode = btn.dataset.mode;
+        renderPicos();
+      });
+    });
+
+    document.querySelectorAll("#cat-controls button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cat-controls button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderEspeciesChart();
+        renderNews();
+      });
+    });
+
+    document.getElementById("chk-prefen").addEventListener("change", e => { showPreFen = e.target.checked; renderEspeciesChart(); });
+    document.getElementById("news-search").addEventListener("input", renderNews);
+    document.getElementById("flt-nino").addEventListener("change", renderNews);
+    document.getElementById("flt-temp").addEventListener("change", renderNews);
+
+    function renderAllCharts() {
+      renderMapAndCards();
+      renderSerie();
+      renderHourly();
+      renderPicos();
+      renderHeatmap();
+      renderScatter();
+      renderEspeciesChart();
+    }
+
+    // Initial render
+    renderStatsTable();
+    renderIntegratedTable();
+    renderNews();
+    renderAllCharts();
+  </script>
+</body>
+</html>
