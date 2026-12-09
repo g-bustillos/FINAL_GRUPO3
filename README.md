@@ -9,3 +9,7 @@
 | 3 | Ovalle Muñoz, Stayci Marisol | stayci-ovalle | 20251468
 | 4 | Diaz Pasache, Sebastian Mauricio | Auterio43 | 20250399
 
+**OBJETIVO:**
+
+Identificar los cambios en la distribución, abundancia y biomasa de las principales especies marinas ante el incremento de la temperatura superficial del mar. 
+
